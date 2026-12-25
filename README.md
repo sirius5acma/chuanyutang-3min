@@ -2,18 +2,32 @@
 
 > 熬一鍋湯要很久，等鍋滾只需要一場小挑戰。
 
-為 **川魚堂 藥膳火鍋** 打造的單頁式純前端互動小遊戲，無後端、無外部 API，所有來訪次數與圖鑑紀錄皆儲存於瀏覽器 `localStorage`，支援手機直式瀏覽與 GitHub Pages 部署。
+為 **川魚堂 藥膳火鍋** 打造的單頁式純前端互動小遊戲，無須自建傳統資料庫，所有玩家來訪次數與圖鑑收集進度皆儲存於瀏覽器 `localStorage`，支援手機直式瀏覽與 9:16 IG 限動收藏卡分享。
 
-## 線上連結
+## 線上展示連結（Demo）
 
-- **玩家小遊戲首頁**：`https://sirius5acma.github.io/chuanyutang-3min/`
-- **免寫程式｜圖鑑與題庫管理小工具**：`https://sirius5acma.github.io/chuanyutang-3min/editor.html`
+- **展示網頁**：`https://sirius5acma.github.io/chuanyutang-3min/`
 
-## 如何新增卡片與題目（不用改程式碼）
+> [!NOTE]
+> **部署說明（目前僅供展示）**  
+> 本倉庫目前透過 **GitHub Pages** 部署，**僅作為作品展示與試玩 Demo 用途**。基於安全性考量，公開網站不對外提供任何編輯／管理頁面，避免非授權人員開啟。
 
-1. **上傳新貓貓照片**：把新圖片放到本倉庫的 [`images/`](./images/) 資料夾（例如 `images/jiujiu-09.jpg`）。
-2. **開啟視覺化管理工具**：開啟 `https://sirius5acma.github.io/chuanyutang-3min/editor.html`，用表單新增或修改卡片與題目，右側可即時預覽 9:16 卡面。
-3. **複製或下載 JSON 覆蓋**：點「一鍵複製 JSON」或「下載 JSON」，覆蓋 [`data/cards.json`](./data/cards.json) 或 [`data/questions.json`](./data/questions.json) 並 Commit，約 30 秒後 GitHub Pages 就會自動更新（總張數與集章格數皆會自動擴展）。
+## 正式上線部署建議：改用 Vercel
+
+若未來要正式投入店內營運與長期維護，**建議改部署至 Vercel**（並將 GitHub 倉庫改為 **Private 私有**）：
+
+1. **私有倉庫保護程式碼與素材**：GitHub Pages 免費方案僅支援公開倉庫；改用 Vercel 可直接連結 Private 私有倉庫並自動建置部署，不需公開原始碼與圖片資產。
+2. **安全擴充圖鑑與題庫（免寫程式）**：
+   - 本專案已將卡片與題庫資料獨立抽離至 [`data/cards.json`](./data/cards.json) 與 [`data/questions.json`](./data/questions.json)，圖片統一放在 [`images/`](./images/)。
+   - 上線至 Vercel 後，可輕鬆加上 **存取驗證（如密碼保護／Serverless API 驗證）**，或串接 **Notion / Airtable / Google Sheets** 等外部內容管理工具，讓店家夥伴免寫程式即可安全新增限定卡面與新題目，同時不對外暴露任何管理入口。
+3. **全球 CDN 與自訂網域**：免費自動配置 HTTPS、高速載入，並可綁定品牌專屬網域（例如店內 QR Code 專屬網址）。
+
+## 專案結構
+
+- `index.html`：主互動網頁（暖簾首頁、集章卡、快問快答、翻牌過場、9:16 票根收藏卡與一鍵匯出 PNG、拍立得圖鑑牆）
+- `data/cards.json`：酒酒值班圖鑑資料（增減卡片時，首頁集章格數與圖鑑總數會自動適配）
+- `data/questions.json`：深夜趣味情境題庫（每次開局隨機抽取 3 題不重複題目）
+- `images/`：卡面照片素材（目前 `placeholder-cat.jpg` 附有頂部「佔位專用」浮水印，正式上線時直接替換為各張實拍照即可）
 
 ## 門市資訊
 
