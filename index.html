@@ -1438,21 +1438,21 @@
     </section>
 
     <!-- =========================================
-         SCREEN 2: QUIZ (3 題趣味情境題，每題 10 秒)
+         SCREEN 2: QUIZ (3 題趣味情境題・悠閒不限時)
          ========================================= -->
-    <section id="screen-quiz" class="screen quiz-layout" aria-label="川魚堂快問快答">
+    <section id="screen-quiz" class="screen quiz-layout" aria-label="川魚堂深夜問答">
       <div class="quiz-header">
         <button type="button" class="back-btn" id="btn-quiz-exit" aria-label="返回首頁">
           ← 返回大堂
         </button>
         <div class="quiz-meta">
-          <span class="quiz-step-badge" id="quiz-step-badge">1/3</span>
-          <span class="quiz-timer-text" id="quiz-timer-text">10.0s</span>
+          <span class="quiz-step-badge" id="quiz-step-badge">問答 1/3</span>
+          <span class="quiz-timer-text" id="quiz-timer-text">慢慢想・不限時</span>
         </div>
       </div>
 
-      <div class="timer-track" role="progressbar" aria-label="剩餘作答時間" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10" id="timer-progressbar">
-        <div class="timer-fill" id="timer-fill"></div>
+      <div class="timer-track" role="progressbar" aria-label="答題進度" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="timer-progressbar">
+        <div class="timer-fill" id="timer-fill" style="transition: transform 0.35s ease;"></div>
       </div>
 
       <article class="question-card">
@@ -1465,7 +1465,7 @@
       <div class="feedback-panel" id="feedback-panel" aria-live="polite">
         <div class="feedback-top">
           <span class="verdict-stamp" id="feedback-verdict-label">正解・內行</span>
-          <span class="feedback-auto-hint" id="feedback-auto-hint">1.5 秒後繼續</span>
+          <span class="feedback-auto-hint" id="feedback-auto-hint">川魚堂冷知識</span>
         </div>
         <p class="feedback-trivia" id="feedback-trivia"></p>
         <div>
@@ -1754,8 +1754,6 @@
       const RARITY_LABELS = { N: '日常 N', R: '常客 R', SR: '珍稀 SR', SSR: '隱藏 SSR' };
       const STORAGE_KEY = 'chuanyutang_3min_save_v1';
       const QUESTIONS_PER_ROUND = 3;
-      const SECONDS_PER_QUESTION = 10;
-      const AUTO_NEXT_DELAY_MS = 1500;
       const REVEAL_DELAY_MS = 760;
       const OPTION_NUMERALS = ['一', '二', '三', '四'];
       const STEP_ZH = ['第一問', '第二問', '第三問'];
@@ -1838,9 +1836,6 @@
         currentIndex: 0,
         correctCount: 0,
         answered: false,
-        timerRafId: null,
-        questionStartTs: 0,
-        autoNextTimeoutId: null,
         revealTimeoutId: null
       };
 
@@ -1950,14 +1945,6 @@
       }
 
       function clearQuizTimers() {
-        if (quizState.timerRafId !== null) {
-          cancelAnimationFrame(quizState.timerRafId);
-          quizState.timerRafId = null;
-        }
-        if (quizState.autoNextTimeoutId !== null) {
-          clearTimeout(quizState.autoNextTimeoutId);
-          quizState.autoNextTimeoutId = null;
-        }
         if (quizState.revealTimeoutId !== null) {
           clearTimeout(quizState.revealTimeoutId);
           quizState.revealTimeoutId = null;
@@ -2020,9 +2007,6 @@
           currentIndex: 0,
           correctCount: 0,
           answered: false,
-          timerRafId: null,
-          questionStartTs: 0,
-          autoNextTimeoutId: null,
           revealTimeoutId: null
         };
         showScreen('quiz');
@@ -2043,11 +2027,13 @@
         el.feedbackPanel.className = 'feedback-panel';
         el.btnNextQuestion.textContent = qNum === totalQ ? '蓋上今晚郵戳！揭曉小卡' : '下一題';
 
-        el.timerFill.style.transform = 'scaleX(1)';
+        // Calm question step progress (no countdown pressure)
+        el.timerFill.style.transform = `scaleX(${qNum / totalQ})`;
         el.timerFill.classList.remove('is-urgent');
         el.quizTimerText.classList.remove('is-urgent');
-        el.quizTimerText.textContent = `${SECONDS_PER_QUESTION.toFixed(1)}s`;
-        el.timerProgressbar.setAttribute('aria-valuenow', String(SECONDS_PER_QUESTION));
+        el.quizTimerText.textContent = '慢慢想・不限時';
+        el.timerProgressbar.setAttribute('aria-valuemax', String(totalQ));
+        el.timerProgressbar.setAttribute('aria-valuenow', String(qNum));
 
         el.optionsList.innerHTML = '';
         q.options.forEach((optText, idx) => {
@@ -2063,37 +2049,6 @@
           btn.addEventListener('click', () => handleAnswer(idx));
           el.optionsList.appendChild(btn);
         });
-
-        startQuestionTimer();
-      }
-
-      function startQuestionTimer() {
-        const totalMs = SECONDS_PER_QUESTION * 1000;
-        quizState.questionStartTs = performance.now();
-
-        function tick(now) {
-          if (quizState.answered) return;
-          const elapsed = now - quizState.questionStartTs;
-          const remainingMs = Math.max(0, totalMs - elapsed);
-          const ratio = remainingMs / totalMs;
-          const remainingSec = remainingMs / 1000;
-
-          el.timerFill.style.transform = `scaleX(${ratio})`;
-          el.quizTimerText.textContent = `${remainingSec.toFixed(1)}s`;
-          el.timerProgressbar.setAttribute('aria-valuenow', remainingSec.toFixed(1));
-
-          const isUrgent = remainingSec <= 3;
-          el.timerFill.classList.toggle('is-urgent', isUrgent);
-          el.quizTimerText.classList.toggle('is-urgent', isUrgent);
-
-          if (remainingMs <= 0) {
-            handleAnswer(-1);
-            return;
-          }
-          quizState.timerRafId = requestAnimationFrame(tick);
-        }
-
-        quizState.timerRafId = requestAnimationFrame(tick);
       }
 
       function handleAnswer(selectedIndex) {
@@ -2102,7 +2057,6 @@
         clearQuizTimers();
 
         const q = quizState.questions[quizState.currentIndex];
-        const isTimeout = selectedIndex === -1;
         const isCorrect = selectedIndex === q.answer;
         if (isCorrect) quizState.correctCount += 1;
 
@@ -2123,22 +2077,9 @@
 
         el.feedbackPanel.className = `feedback-panel is-visible ${isCorrect ? 'is-correct-panel' : 'is-wrong-panel'}`;
         el.feedbackVerdictLabel.className = `verdict-stamp ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-        if (isCorrect) {
-          el.feedbackVerdictLabel.textContent = '正解・內行';
-        } else if (isTimeout) {
-          el.feedbackVerdictLabel.textContent = '鍋滾囉';
-        } else {
-          el.feedbackVerdictLabel.textContent = '差一點';
-        }
-
+        el.feedbackVerdictLabel.textContent = isCorrect ? '正解・內行' : '差一點';
         el.feedbackTrivia.textContent = q.explanation;
-
-        const isLast = quizState.currentIndex === quizState.questions.length - 1;
-        el.feedbackAutoHint.textContent = isLast ? '1.5 秒後蓋郵戳揭曉' : '1.5 秒後下一題';
-
-        quizState.autoNextTimeoutId = setTimeout(() => {
-          advanceQuiz();
-        }, AUTO_NEXT_DELAY_MS);
+        el.feedbackAutoHint.textContent = '看完按下方繼續';
       }
 
       function advanceQuiz() {
