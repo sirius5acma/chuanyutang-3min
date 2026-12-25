@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141210" />
+  <title>川魚堂｜圖鑑與題庫管理小工具</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23E8A849' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E8A849' font-size='32' font-weight='700' font-family='serif'%3E%E5%B7%9D%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12100e;
+      --surface: #1c1814;
+      --elevated: #25201a;
+      --amber: #e8a849;
+      --copper: #d97736;
+      --vermilion: #c94b3b;
+      --text: #f5efe6;
+      --text-muted: #a69787;
+      --border: rgba(232, 168, 73, 0.2);
+      --border-strong: rgba(232, 168, 73, 0.45);
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18, 16, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      color: var(--amber);
+      font-family: var(--font-serif);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(232, 168, 73, 0.08);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, #ebb055, #d97736);
+      color: #1c130b;
+      border-color: transparent;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--amber);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .guide-box {
+      background: linear-gradient(135deg, rgba(232, 168, 73, 0.09), rgba(28, 24, 20, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: #dfd4c5;
+    }
+
+    .guide-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--amber);
+      list-style: none;
+    }
+
+    .guide-steps {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-steps a {
+      color: var(--amber);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.is-active {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-cards.is-active {
+      grid-template-columns: 270px 1fr 310px;
+    }
+
+    @media (max-width: 980px) {
+      .panel.is-active,
+      .panel-cards.is-active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .box-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 239, 230, 0.08);
+      background: var(--elevated);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .list-row:hover { border-color: var(--border-strong); }
+    .list-row.is-selected {
+      border-color: var(--amber);
+      background: rgba(232, 168, 73, 0.12);
+    }
+
+    .list-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: 50% 10%;
+      flex-shrink: 0;
+      background: #141210;
+    }
+
+    .list-info { min-width: 0; flex: 1; }
+    .list-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .list-meta { font-size: 11.5px; color: var(--text-muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ebb055, #d97736);
+      color: #1c130b;
+      border-color: transparent;
+    }
+    .btn-danger {
+      background: rgba(201, 75, 59, 0.16);
+      color: #ff9c8e;
+      border-color: rgba(201, 75, 59, 0.42);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.is-full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 239, 230, 0.14);
+      background: #141210;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Live Mini 9:16 Card Preview */
+    .preview-card {
+      width: 100%;
+      max-width: 274px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      padding: 13px;
+      background: linear-gradient(180deg, #251e17 0%, #15120f 100%);
+      border: 1.5px solid rgba(232, 168, 73, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #c4b6a6;
+    }
+
+    .preview-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+      background: rgba(232, 168, 73, 0.22);
+      color: #ffe08a;
+      border: 1px solid rgba(232, 168, 73, 0.55);
+    }
+
+    .preview-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.92;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 168, 73, 0.3);
+      background: #100e0c;
+    }
+
+    .preview-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 6%;
+      display: block;
+    }
+
+    .preview-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 13, 10, 0.78);
+      border: 1px solid rgba(232, 168, 73, 0.4);
+      font-size: 10px;
+      color: #f5efe6;
+    }
+
+    .preview-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .preview-quote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      text-align: center;
+      color: #e4d8c8;
+      line-height: 1.55;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(14, 11, 9, 0.6);
+      border: 1px solid rgba(232, 168, 73, 0.16);
+    }
+
+    .preview-stub {
+      border-top: 1px dashed rgba(232, 168, 73, 0.35);
+      padding-top: 8px;
+      text-align: center;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .preview-stub strong {
+      display: block;
+      color: var(--amber);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* Photo mood filter previews */
+    .mood-warm-sleepy { filter: contrast(1.03) saturate(0.95) sepia(0.16); }
+    .mood-amber-bar { filter: contrast(1.06) saturate(1.08) sepia(0.22); }
+    .mood-copper-patrol { filter: contrast(1.08) saturate(1.05) sepia(0.14); }
+    .mood-herbal-fresh { filter: contrast(1.04) saturate(1.12); }
+    .mood-midnight-moon { filter: contrast(1.08) brightness(0.93) saturate(0.82) hue-rotate(-8deg); }
+    .mood-golden-boss { filter: contrast(1.08) saturate(1.16) sepia(0.18); }
+    .mood-spicy-crimson { filter: contrast(1.12) saturate(1.22) sepia(0.12) hue-rotate(-6deg); }
+    .mood-master-sepia { filter: contrast(1.08) sepia(0.38) brightness(0.96); }
+
+    /* Question option rows */
+    .opt-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-editor-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-editor-row input[type="radio"] {
+      accent-color: var(--amber);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: #2b221a;
+      border: 1px solid var(--amber);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    .demo-notice {
+      background: linear-gradient(135deg, rgba(201, 75, 59, 0.16), rgba(37, 32, 26, 0.96));
+      border: 1px solid rgba(226, 103, 85, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: #f6e7df;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .demo-notice strong {
+      color: #ffad9f;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">川</span>
+        <h1>川魚堂｜圖鑑與題庫管理小工具（Demo）</h1>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn is-active" id="tab-cards">圖鑑卡片管理</button>
+        <button type="button" class="tab-btn" id="tab-questions">題庫管理</button>
+      </div>
+      <a class="back-link" href="./index.html">← 回到小遊戲首頁</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="demo-notice" role="note">
+      <strong>🔒 展示模式（Demo）說明：正式上線建議改部署至 Vercel</strong>
+      <span>本編輯頁目前放在 GitHub Pages 僅供展示「未來免寫程式即可擴充圖鑑與題庫」的操作方式（本頁本身不會直接寫入伺服器）。<strong>正式對外營運時，建議改部署至 Vercel 搭配 Private 私有倉庫</strong>，並為管理後台加上登入驗證／密碼保護或改串接雲端表單（如 Notion / Google Sheets），確保一般顧客無法存取編輯介面。</span>
+    </div>
+
+    <details class="guide-box" open>
+      <summary>📖 免寫程式！3 步驟更新新卡片或新題目（點此展開／收合）</summary>
+      <ol class="guide-steps">
+        <li><strong>上傳新照片（新增卡面時）</strong>：把酒酒的新照片上傳到倉庫的 <a href="https://github.com/sirius5acma/chuanyutang-3min/upload/main/images" target="_blank" rel="noopener">images/ 資料夾</a>（檔名建議用英文，例如 <code>jiujiu-09.jpg</code>）。</li>
+        <li><strong>在下方表單新增或修改</strong>：改完直接看右側即時預覽，確認沒問題就點「一鍵複製 JSON」或「下載 JSON」。</li>
+        <li><strong>覆蓋檔案即上線</strong>：打開倉庫的 <a href="https://github.com/sirius5acma/chuanyutang-3min/edit/main/data/cards.json" target="_blank" rel="noopener">data/cards.json</a>（或 <a href="https://github.com/sirius5acma/chuanyutang-3min/edit/main/data/questions.json" target="_blank" rel="noopener">data/questions.json</a>），全選貼上按 <strong>Commit changes</strong>，網站就會自動更新（總張數與集章格數皆會自動調整）！</li>
+      </ol>
+    </details>
+
+    <!-- PANEL 1: CARDS -->
+    <section id="panel-cards" class="panel panel-cards is-active">
+      <div class="box">
+        <div class="box-head">
+          <h2 class="box-title" id="cards-count-title">目前圖鑑（0 張）</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-card">＋ 新增卡片</button>
+        </div>
+        <div class="item-list" id="cards-list"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2 class="box-title">編輯卡片內容</h2>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-delete-card">刪除此卡</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="card-code">卡片編號</label>
+            <input type="text" id="card-code" placeholder="例如 NO.09" />
+          </div>
+          <div class="field">
+            <label for="card-rarity">稀有度</label>
+            <select id="card-rarity">
+              <option value="N">N（日常）</option>
+              <option value="R">R（常客）</option>
+              <option value="SR">SR（珍稀）</option>
+              <option value="SSR">SSR（隱藏）</option>
+            </select>
+          </div>
+          <div class="field is-full">
+            <label for="card-name">角色名稱</label>
+            <input type="text" id="card-name" placeholder="例如：偷喝藥膳湯的酒酒" />
+          </div>
+          <div class="field">
+            <label for="card-tag">照片左下小標籤</label>
+            <input type="text" id="card-tag" placeholder="例如：冬季限定值班" />
+          </div>
+          <div class="field">
+            <label for="card-icon">代表小圖示（Emoji）</label>
+            <input type="text" id="card-icon" placeholder="例如 🐾" />
+          </div>
+          <div class="field is-full">
+            <label for="card-quote">深夜語錄</label>
+            <textarea id="card-quote" placeholder="輸入溫暖或搞笑的一句深夜語錄…"></textarea>
+          </div>
+          <div class="field is-full">
+            <label for="card-image">照片路徑（相對倉庫根目錄）</label>
+            <input type="text" id="card-image" placeholder="images/placeholder-cat.jpg" />
+            <span class="hint">上傳新圖到 <code>images/</code> 後填 <code>images/檔名.jpg</code>；或下方選本機照片先看套版效果：</span>
+            <input type="file" id="card-local-file" accept="image/*" style="margin-top:6px; font-size:12px; color:#a69787;" />
+          </div>
+          <div class="field is-full">
+            <label for="card-style">照片氛圍調色</label>
+            <select id="card-style">
+              <option value="warm-sleepy">暖黃打盹感（warm-sleepy）</option>
+              <option value="amber-bar">琥珀吧台光（amber-bar）</option>
+              <option value="copper-patrol">暖銅巡店感（copper-patrol）</option>
+              <option value="herbal-fresh">清爽藥膳色（herbal-fresh）</option>
+              <option value="midnight-moon">深夜月光調（midnight-moon）</option>
+              <option value="golden-boss">尊爵店長金（golden-boss）</option>
+              <option value="spicy-crimson">天香麻辣暖紅（spicy-crimson）</option>
+              <option value="master-sepia">老師傅復古底片（master-sepia）</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-cards">一鍵複製 cards.json</button>
+          <button type="button" class="btn" id="btn-download-cards">下載 cards.json</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2 class="box-title">9:16 即時卡面預覽</h2>
+        <div class="preview-card">
+          <div class="preview-top">
+            <span id="prev-code">川魚堂・NO.01</span>
+            <span class="preview-badge" id="prev-rarity">日常 N</span>
+          </div>
+          <div class="preview-photo-wrap">
+            <img id="prev-img" src="images/placeholder-cat.jpg" alt="預覽圖" />
+            <span class="preview-tag" id="prev-tag">#午夜打盹中</span>
+          </div>
+          <h3 class="preview-title" id="prev-name">呼呼大睡的酒酒</h3>
+          <p class="preview-quote" id="prev-quote">「你先吃，我再睡五分鐘。鍋滾了再叫我。」</p>
+          <div class="preview-stub">
+            川魚堂 藥膳火鍋｜17:00–01:00｜秀朗橋站 2 號出口
+            <strong>@riverfishsugar</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: QUESTIONS -->
+    <section id="panel-questions" class="panel">
+      <div class="box">
+        <div class="box-head">
+          <h2 class="box-title" id="questions-count-title">目前題庫（0 題）</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-q">＋ 新增題目</button>
+        </div>
+        <div class="item-list" id="questions-list"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2 class="box-title">編輯題目與冷知識解析</h2>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-delete-q">刪除此題</button>
+        </div>
+        <div class="form-grid">
+          <div class="field is-full">
+            <label for="q-category">題目趣味分類標籤</label>
+            <input type="text" id="q-category" placeholder="例如：酒酒召喚術、深夜搶鍋學" />
+          </div>
+          <div class="field is-full">
+            <label for="q-text">題目內容</label>
+            <textarea id="q-text" placeholder="輸入有趣的深夜情境題…"></textarea>
+          </div>
+          <div class="field is-full">
+            <label>選項設定（點選左側圓圈指定「正確答案」）</label>
+            <div class="opt-editor-list" id="q-options-editor"></div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-sm" id="btn-add-opt">＋ 增加選項（最多 4 個）</button>
+            </div>
+          </div>
+          <div class="field is-full">
+            <label for="q-explanation">答題後的「川魚堂冷知識小解析」</label>
+            <textarea id="q-explanation" placeholder="輸入簡短親切的店家冷知識解析…"></textarea>
+          </div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-q">一鍵複製 questions.json</button>
+          <button type="button" class="btn" id="btn-download-q">下載 questions.json</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RARITY_LABELS = { N: '日常 N', R: '常客 R', SR: '珍稀 SR', SSR: '隱藏 SSR' };
+
+      let cards = [];
+      let questions = [];
+      let selectedCardIdx = 0;
+      let selectedQIdx = 0;
+      let localPreviewOverrides = {};
+      let toastTimer = null;
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+      }
+
+      async function copyJson(data, filename) {
+        const text = JSON.stringify(data, null, 2) + '\n';
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(`已複製 ${filename}！直接到 GitHub 貼上覆蓋即可`);
+        } catch (e) {
+          downloadJson(data, filename);
+        }
+      }
+
+      function downloadJson(data, filename) {
+        const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast(`已下載 ${filename}`);
+      }
+
+      // Tabs
+      const tabCards = document.getElementById('tab-cards');
+      const tabQ = document.getElementById('tab-questions');
+      const panelCards = document.getElementById('panel-cards');
+      const panelQ = document.getElementById('panel-questions');
+
+      tabCards.addEventListener('click', () => {
+        tabCards.classList.add('is-active');
+        tabQ.classList.remove('is-active');
+        panelCards.classList.add('is-active');
+        panelQ.classList.remove('is-active');
+      });
+
+      tabQ.addEventListener('click', () => {
+        tabQ.classList.add('is-active');
+        tabCards.classList.remove('is-active');
+        panelQ.classList.add('is-active');
+        panelCards.classList.remove('is-active');
+      });
+
+      // Cards rendering & editing
+      function renderCardsList() {
+        document.getElementById('cards-count-title').textContent = `目前圖鑑（${cards.length} 張）`;
+        const list = document.getElementById('cards-list');
+        list.innerHTML = '';
+        cards.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'list-row' + (idx === selectedCardIdx ? ' is-selected' : '');
+          const imgSrc = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
+          btn.innerHTML = `
+            <img class="list-thumb mood-${c.photoStyle || 'warm-sleepy'}" src="${imgSrc}" alt="" />
+            <div class="list-info">
+              <div class="list-name">${c.name || '未命名卡片'}</div>
+              <div class="list-meta">${c.code || ''} · ${c.rarity} · ${c.tag || ''}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            selectedCardIdx = idx;
+            renderCardsList();
+            loadCardForm();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function loadCardForm() {
+        const c = cards[selectedCardIdx];
+        if (!c) return;
+        document.getElementById('card-code').value = c.code || '';
+        document.getElementById('card-rarity').value = c.rarity || 'N';
+        document.getElementById('card-name').value = c.name || '';
+        document.getElementById('card-tag').value = c.tag || '';
+        document.getElementById('card-icon').value = c.icon || '🐾';
+        document.getElementById('card-quote').value = c.quote || '';
+        document.getElementById('card-image').value = c.image || 'images/placeholder-cat.jpg';
+        document.getElementById('card-style').value = c.photoStyle || 'warm-sleepy';
+        document.getElementById('card-local-file').value = '';
+        updateCardPreview();
+      }
+
+      function updateCardPreview() {
+        const c = cards[selectedCardIdx];
+        if (!c) return;
+        document.getElementById('prev-code').textContent = `川魚堂・${c.code || 'NO.00'}`;
+        document.getElementById('prev-rarity').textContent = RARITY_LABELS[c.rarity] || c.rarity;
+        document.getElementById('prev-tag').textContent = `#${c.tag || '值班中'}`;
+        document.getElementById('prev-name').textContent = c.name || '未命名角色';
+        document.getElementById('prev-quote').textContent = `「${c.quote || ''}」`;
+        const img = document.getElementById('prev-img');
+        img.src = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
+        img.className = `mood-${c.photoStyle || 'warm-sleepy'}`;
+      }
+
+      ['card-code', 'card-rarity', 'card-name', 'card-tag', 'card-icon', 'card-quote', 'card-image', 'card-style'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          const c = cards[selectedCardIdx];
+          if (!c) return;
+          c.code = document.getElementById('card-code').value.trim();
+          c.rarity = document.getElementById('card-rarity').value;
+          c.name = document.getElementById('card-name').value.trim();
+          c.tag = document.getElementById('card-tag').value.trim();
+          c.icon = document.getElementById('card-icon').value.trim() || '🐾';
+          c.quote = document.getElementById('card-quote').value.trim();
+          c.image = document.getElementById('card-image').value.trim() || 'images/placeholder-cat.jpg';
+          c.photoStyle = document.getElementById('card-style').value;
+          updateCardPreview();
+          renderCardsList();
+        });
+      });
+
+      document.getElementById('card-local-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        const c = cards[selectedCardIdx];
+        if (!file || !c) return;
+        localPreviewOverrides[c.id] = URL.createObjectURL(file);
+        document.getElementById('card-image').value = `images/${file.name}`;
+        c.image = `images/${file.name}`;
+        updateCardPreview();
+        renderCardsList();
+        toast(`已套用預覽！記得把 ${file.name} 上傳到 GitHub 的 images/ 資料夾`);
+      });
+
+      document.getElementById('btn-add-card').addEventListener('click', () => {
+        const nextId = cards.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0) + 1;
+        const padded = String(nextId).padStart(2, '0');
+        cards.push({
+          id: nextId,
+          code: `NO.${padded}`,
+          rarity: 'R',
+          name: '新登場的酒酒',
+          tag: '限定值班中',
+          quote: '今晚湯頭剛好，趁熱喝一口吧。',
+          image: 'images/placeholder-cat.jpg',
+          photoStyle: 'warm-sleepy',
+          icon: '🐾'
+        });
+        selectedCardIdx = cards.length - 1;
+        renderCardsList();
+        loadCardForm();
+        toast('已新增一張卡片！');
+      });
+
+      document.getElementById('btn-delete-card').addEventListener('click', () => {
+        if (cards.length <= 1) {
+          toast('至少需要保留一張卡片喔！');
+          return;
+        }
+        cards.splice(selectedCardIdx, 1);
+        selectedCardIdx = Math.max(0, selectedCardIdx - 1);
+        renderCardsList();
+        loadCardForm();
+        toast('已移除卡片');
+      });
+
+      document.getElementById('btn-copy-cards').addEventListener('click', () => copyJson(cards, 'cards.json'));
+      document.getElementById('btn-download-cards').addEventListener('click', () => downloadJson(cards, 'cards.json'));
+
+      // Questions rendering & editing
+      function renderQuestionsList() {
+        document.getElementById('questions-count-title').textContent = `目前題庫（${questions.length} 題）`;
+        const list = document.getElementById('questions-list');
+        list.innerHTML = '';
+        questions.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'list-row' + (idx === selectedQIdx ? ' is-selected' : '');
+          btn.innerHTML = `
+            <div class="list-info">
+              <div class="list-name">${idx + 1}. ${q.question || '未填寫題目'}</div>
+              <div class="list-meta">${q.category || '一般題'} · ${q.options.length} 個選項</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            selectedQIdx = idx;
+            renderQuestionsList();
+            loadQuestionForm();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderOptionsEditor() {
+        const q = questions[selectedQIdx];
+        if (!q) return;
+        const wrap = document.getElementById('q-options-editor');
+        wrap.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+          const row = document.createElement('div');
+          row.className = 'opt-editor-row';
+          row.innerHTML = `
+            <input type="radio" name="correct-opt" ${q.answer === idx ? 'checked' : ''} title="設為正確答案" />
+            <input type="text" value="${opt.replace(/"/g, '&quot;')}" placeholder="選項 ${idx + 1}" />
+            <button type="button" class="btn btn-sm btn-danger" ${q.options.length <= 2 ? 'disabled' : ''}>✕</button>
+          `;
+          row.querySelector('input[type="radio"]').addEventListener('change', () => {
+            q.answer = idx;
+          });
+          row.querySelector('input[type="text"]').addEventListener('input', (e) => {
+            q.options[idx] = e.target.value;
+          });
+          row.querySelector('button').addEventListener('click', () => {
+            if (q.options.length <= 2) return;
+            q.options.splice(idx, 1);
+            if (q.answer >= q.options.length) q.answer = 0;
+            renderOptionsEditor();
+            renderQuestionsList();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      function loadQuestionForm() {
+        const q = questions[selectedQIdx];
+        if (!q) return;
+        document.getElementById('q-category').value = q.category || '';
+        document.getElementById('q-text').value = q.question || '';
+        document.getElementById('q-explanation').value = q.explanation || '';
+        renderOptionsEditor();
+      }
+
+      ['q-category', 'q-text', 'q-explanation'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          const q = questions[selectedQIdx];
+          if (!q) return;
+          q.category = document.getElementById('q-category').value.trim();
+          q.question = document.getElementById('q-text').value.trim();
+          q.explanation = document.getElementById('q-explanation').value.trim();
+          renderQuestionsList();
+        });
+      });
+
+      document.getElementById('btn-add-opt').addEventListener('click', () => {
+        const q = questions[selectedQIdx];
+        if (!q || q.options.length >= 4) {
+          toast('每題最多 4 個選項喔！');
+          return;
+        }
+        q.options.push(`新選項 ${q.options.length + 1}`);
+        renderOptionsEditor();
+        renderQuestionsList();
+      });
+
+      document.getElementById('btn-add-q').addEventListener('click', () => {
+        const nextNum = questions.length + 1;
+        questions.push({
+          id: `q${Date.now().toString(36)}`,
+          category: '深夜冷知識',
+          question: `新題目 #${nextNum}`,
+          options: ['選項一', '選項二', '選項三'],
+          answer: 0,
+          explanation: '在這裡寫下答題後要跟客人分享的川魚堂小知識！'
+        });
+        selectedQIdx = questions.length - 1;
+        renderQuestionsList();
+        loadQuestionForm();
+        toast('已新增一道題目！');
+      });
+
+      document.getElementById('btn-delete-q').addEventListener('click', () => {
+        if (questions.length <= 3) {
+          toast('題庫至少需要保留 3 題才能出題喔！');
+          return;
+        }
+        questions.splice(selectedQIdx, 1);
+        selectedQIdx = Math.max(0, selectedQIdx - 1);
+        renderQuestionsList();
+        loadQuestionForm();
+        toast('已移除題目');
+      });
+
+      document.getElementById('btn-copy-q').addEventListener('click', () => copyJson(questions, 'questions.json'));
+      document.getElementById('btn-download-q').addEventListener('click', () => downloadJson(questions, 'questions.json'));
+
+      async function init() {
+        try {
+          const [cRes, qRes] = await Promise.all([
+            fetch('./data/cards.json?t=' + Date.now()),
+            fetch('./data/questions.json?t=' + Date.now())
+          ]);
+          cards = await cRes.json();
+          questions = await qRes.json();
+        } catch (err) {
+          toast('無法自動載入 data/*.json，請透過 GitHub Pages 或本機伺服器開啟');
+          cards = [];
+          questions = [];
+        }
+        renderCardsList();
+        loadCardForm();
+        renderQuestionsList();
+        loadQuestionForm();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

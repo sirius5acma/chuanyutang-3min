@@ -6,28 +6,29 @@
 
 ## 線上展示連結（Demo）
 
-- **展示網頁**：`https://sirius5acma.github.io/chuanyutang-3min/`
+- **玩家小遊戲展示**：`https://sirius5acma.github.io/chuanyutang-3min/`
+- **免寫程式｜圖鑑與題庫管理示範（Demo）**：`https://sirius5acma.github.io/chuanyutang-3min/editor.html`
 
-> [!NOTE]
-> **部署說明（目前僅供展示）**  
-> 本倉庫目前透過 **GitHub Pages** 部署，**僅作為作品展示與試玩 Demo 用途**。基於安全性考量，公開網站不對外提供任何編輯／管理頁面，避免非授權人員開啟。
+> [!IMPORTANT]
+> **部署與權限說明（目前 GitHub Pages 僅供展示）**  
+> 本專案目前部署於 **GitHub Pages**，並一併開放 `editor.html` 頁面，**僅為了展示「不需改寫程式碼即可擴充圖鑑卡片與題目」的操作流程**（該頁面為純前端產生器，無法直接寫入伺服器）。  
+> **正式投入營運上線時，強烈建議改部署至 Vercel**，並將後台編輯頁移出公開路徑或加上權限保護，避免任何外部訪客開啟。
 
 ## 正式上線部署建議：改用 Vercel
 
-若未來要正式投入店內營運與長期維護，**建議改部署至 Vercel**（並將 GitHub 倉庫改為 **Private 私有**）：
-
-1. **私有倉庫保護程式碼與素材**：GitHub Pages 免費方案僅支援公開倉庫；改用 Vercel 可直接連結 Private 私有倉庫並自動建置部署，不需公開原始碼與圖片資產。
-2. **安全擴充圖鑑與題庫（免寫程式）**：
-   - 本專案已將卡片與題庫資料獨立抽離至 [`data/cards.json`](./data/cards.json) 與 [`data/questions.json`](./data/questions.json)，圖片統一放在 [`images/`](./images/)。
-   - 上線至 Vercel 後，可輕鬆加上 **存取驗證（如密碼保護／Serverless API 驗證）**，或串接 **Notion / Airtable / Google Sheets** 等外部內容管理工具，讓店家夥伴免寫程式即可安全新增限定卡面與新題目，同時不對外暴露任何管理入口。
-3. **全球 CDN 與自訂網域**：免費自動配置 HTTPS、高速載入，並可綁定品牌專屬網域（例如店內 QR Code 專屬網址）。
+1. **搭配 Private 私有倉庫保護程式碼與素材**：GitHub Pages 免費方案僅支援公開倉庫；改用 **Vercel** 可直接連結 Private 私有倉庫並自動部署，兼顧安全與維護便利性。
+2. **為管理後台加上權限保護（不對外公開）**：
+   - 本專案已將卡片與題庫抽離為獨立資料檔 [`data/cards.json`](./data/cards.json) 與 [`data/questions.json`](./data/questions.json)，圖片放於 [`images/`](./images/)。
+   - 上線至 Vercel 後，可將編輯工具改為受 **Vercel Password Protection / 帳密登入驗證** 保護的獨立管理頁，或直接串接 **Notion / Airtable / Google Sheets** 等私有內容管理工具，讓授權人員免寫程式就能安全更新卡片與題目。
+3. **自訂網域與全球 CDN**：自動配置 HTTPS，並可綁定店內專屬短網域印成桌上 QR Code。
 
 ## 專案結構
 
 - `index.html`：主互動網頁（暖簾首頁、集章卡、快問快答、翻牌過場、9:16 票根收藏卡與一鍵匯出 PNG、拍立得圖鑑牆）
+- `editor.html`：免寫程式視覺化圖鑑／題庫管理示範頁（僅供 Demo 展示，正式上線請移至受保護環境）
 - `data/cards.json`：酒酒值班圖鑑資料（增減卡片時，首頁集章格數與圖鑑總數會自動適配）
 - `data/questions.json`：深夜趣味情境題庫（每次開局隨機抽取 3 題不重複題目）
-- `images/`：卡面照片素材（目前 `placeholder-cat.jpg` 附有頂部「佔位專用」浮水印，正式上線時直接替換為各張實拍照即可）
+- `images/`：卡面照片素材（目前 `placeholder-cat.jpg` 附有頂部「佔位專用」浮水印，正式上線時替換為各張實拍照即可）
 
 ## 門市資訊
 
