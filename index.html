@@ -337,10 +337,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 4px;
+      white-space: nowrap;
       font-family: var(--font-serif);
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--ink-muted);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
     }
 
     .hero-mini-postmark {
@@ -473,9 +475,11 @@
 
     .rx-visit-note {
       margin-top: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
+      line-height: 1.5;
       color: var(--ink-muted);
       text-align: center;
+      text-wrap: balance;
     }
 
     .home-actions {
@@ -486,11 +490,21 @@
     }
 
     .home-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3px 12px;
       text-align: center;
       font-size: 11.5px;
       color: var(--ink-muted);
       letter-spacing: 0.03em;
       padding-top: 6px;
+    }
+
+    .home-footer-ig {
+      font-weight: 700;
+      color: var(--ink-body);
     }
 
     /* =========================================
@@ -728,6 +742,8 @@
     }
 
     .story-card {
+      --frame-color: var(--sage-deep);
+      --notch-bg: #f4ece0;
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
@@ -746,11 +762,14 @@
       animation: cardEnter 0.52s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
     }
 
+    .story-card.collection-food { --frame-color: var(--copper); }
     .story-card.rarity-N { background: linear-gradient(180deg, #faf6ee 0%, #f2ebe0 100%); border-color: #cfc2ad; }
     .story-card.rarity-R { background: linear-gradient(180deg, #fbf7f0 0%, #efe7d8 100%); border-color: #7c9784; }
     .story-card.collection-food.rarity-R { border-color: #b4845a; }
 
     .story-card.rarity-SR {
+      --frame-color: #9e7428;
+      --notch-bg: #f5ecd8;
       background:
         radial-gradient(circle at 85% 10%, rgba(198, 154, 69, 0.16), transparent 46%),
         linear-gradient(180deg, #fcf8f0 0%, #f2e8d4 100%);
@@ -759,6 +778,8 @@
     }
 
     .story-card.rarity-SSR {
+      --frame-color: #9b6b1c;
+      --notch-bg: #f5e6c6;
       background:
         radial-gradient(circle at 18% 12%, rgba(212, 162, 66, 0.26), transparent 42%),
         radial-gradient(circle at 86% 84%, rgba(185, 56, 42, 0.1), transparent 46%),
@@ -976,10 +997,10 @@
       text-wrap: balance;
     }
 
-    /* Style A Perforated Ticket Stub Bottom */
+    /* Style A Perforated Ticket Stub Bottom (Recessed Inner-Frame Semicircle Notches) */
     .ticket-divider {
       position: relative;
-      margin: 4px -25px;
+      margin: 4px -11px;
       height: 18px;
       display: flex;
       align-items: center;
@@ -989,21 +1010,29 @@
     .ticket-divider::after {
       content: "";
       position: absolute;
-      width: 18px;
+      width: 9px;
       height: 18px;
-      border-radius: 50%;
-      background-color: var(--bg-base);
-      border: 1.5px solid #cbbda7;
+      background-color: var(--notch-bg, #f4ece0);
+      border: 2px solid var(--frame-color, var(--sage-deep));
       top: 0;
       z-index: 4;
     }
 
-    .ticket-divider::before { left: -9px; }
-    .ticket-divider::after { right: -9px; }
+    .ticket-divider::before {
+      left: -2px;
+      border-left: none;
+      border-radius: 0 18px 18px 0;
+    }
+
+    .ticket-divider::after {
+      right: -2px;
+      border-right: none;
+      border-radius: 18px 0 0 18px;
+    }
 
     .ticket-dash {
       width: 100%;
-      margin: 0 22px;
+      margin: 0 14px;
       border-top: 1.5px dashed rgba(63, 93, 74, 0.42);
     }
 
@@ -1023,13 +1052,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 13px;
+      max-width: 100%;
+      white-space: nowrap;
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
       background-color: var(--sage-deep);
       color: #faf5ec;
-      font-size: 11.5px;
+      font-size: clamp(10px, 2.9vw, 11.5px);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .story-card.collection-food .story-record-pill { background-color: var(--copper); }
@@ -1189,9 +1220,9 @@
 
     .col-thumb-badges {
       position: absolute;
-      top: 7px;
-      left: 7px;
-      right: 7px;
+      top: 5px;
+      left: 5px;
+      right: 5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1199,15 +1230,15 @@
     }
 
     .col-num-pill {
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 3px;
-      background: rgba(250, 246, 238, 0.88);
+      background: rgba(250, 246, 238, 0.9);
       color: var(--ink);
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
     }
 
-    .col-thumb-badges .rarity-tag { padding: 1px 6px; font-size: 9.5px; }
+    .col-thumb-badges .rarity-tag { padding: 1px 5px; font-size: 9px; }
 
     .col-name {
       margin: 2px 0 0;
@@ -1219,7 +1250,12 @@
       line-height: 1.32;
     }
 
-    .col-card.is-locked .col-name { color: var(--ink-muted); letter-spacing: 0.16em; }
+    .col-card.is-locked .col-name {
+      color: var(--ink-muted);
+      letter-spacing: 0.16em;
+      margin-top: auto;
+      padding-top: 6px;
+    }
 
     .col-quote {
       margin: 0;
@@ -1228,6 +1264,11 @@
       color: var(--ink-muted);
       text-align: center;
       text-wrap: balance;
+    }
+
+    .col-card.is-locked .col-quote {
+      margin-bottom: auto;
+      padding-bottom: 6px;
     }
 
     .col-stamp-time {
@@ -1295,6 +1336,7 @@
       display: none;
       align-items: center;
       justify-content: center;
+      overflow-y: auto;
       padding: 18px;
       z-index: 60;
     }
@@ -1312,6 +1354,7 @@
       flex-direction: column;
       gap: 14px;
       text-align: center;
+      margin: auto;
     }
 
     .modal-title { margin: 0; font-family: var(--font-serif); font-size: 18px; font-weight: 900; }
@@ -1322,6 +1365,7 @@
     .card-modal-wrap {
       width: 100%;
       max-width: 348px;
+      margin: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1329,17 +1373,22 @@
     }
     .card-modal-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .modal-backdrop .ticket-divider::before,
-    .modal-backdrop .ticket-divider::after { background-color: #6b6156; }
-
     @media (max-height: 700px) {
-      .hero-stamp-wrap { width: 186px; height: 158px; margin-bottom: 12px; }
-      .hero-stamp-card { width: 130px; }
-      .hero-stamp-back { width: 108px; }
+      .hero-stamp-wrap { width: 196px; height: 162px; margin-bottom: 12px; }
+      .hero-stamp-card { width: 142px; padding: 6px 6px 8px; }
+      .hero-stamp-cap { font-size: 9px; letter-spacing: 0; }
+      .hero-stamp-back { width: 112px; }
       .home-title { font-size: 22px; }
       .story-card-stage { max-width: 306px; }
+      .b2-stamp-stage { width: 84%; margin: 4px auto 8px; }
+      .postmark-seal { width: 60px; height: 60px; right: -12px; bottom: -10px; }
+      .pm-shop { font-size: 8px; }
+      .pm-date { font-size: 8.5px; padding: 0 3px; margin: 1px 0; }
+      .pm-time { font-size: 9.5px; }
+      .b2-editorial { padding-top: 6px; gap: 4px; }
       .story-char-name { font-size: 18px; }
-      .postmark-seal { width: 64px; height: 64px; }
+      .modal-backdrop { align-items: flex-start; padding: 12px 16px; }
+      .card-modal-wrap { max-width: 306px; gap: 8px; }
     }
   </style>
 </head>
@@ -1393,7 +1442,9 @@
               <span class="ds-count" id="home-food-count">0 / 6 張</span>
             </button>
           </div>
-          <div class="rx-visit-note">來訪次數每營業日（凌晨 04:00 換日）計 1 次・當晚可無限抽卡</div>
+          <div class="rx-visit-note">
+            <span class="nowrap">來訪次數每營業日（凌晨 04:00 換日）計 1 次</span>・<span class="nowrap">當晚可無限抽卡</span>
+          </div>
         </div>
 
         <div class="home-actions">
@@ -1407,7 +1458,9 @@
       </div>
 
       <footer class="home-footer">
-        17:00–01:00（週三公休）｜秀朗橋站 2 號出口｜@riverfishsugar
+        <span class="nowrap">17:00–01:00（週三公休）</span>
+        <span class="nowrap">秀朗橋站 2 號出口</span>
+        <span class="nowrap home-footer-ig">@riverfishsugar</span>
       </footer>
     </section>
 
@@ -1457,12 +1510,12 @@
       <div class="story-card-stage">
         <div class="story-card" id="result-story-card">
           <svg class="gold-flecks" viewBox="0 0 300 533" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="24" y="34" width="6" height="4" rx="1" fill="#D4A242" transform="rotate(18 24 34)" opacity="0.72" />
-            <rect x="262" y="54" width="8" height="5" rx="1" fill="#E2B95F" transform="rotate(-24 262 54)" opacity="0.76" />
-            <rect x="18" y="220" width="5" height="5" rx="1" fill="#C9973B" transform="rotate(32 18 220)" opacity="0.62" />
-            <rect x="274" y="302" width="7" height="4" rx="1" fill="#D4A242" transform="rotate(12 274 302)" opacity="0.66" />
-            <rect x="34" y="428" width="8" height="4" rx="1" fill="#E2B95F" transform="rotate(-18 34 428)" opacity="0.72" />
-            <rect x="252" y="472" width="6" height="6" rx="1" fill="#C9973B" transform="rotate(28 252 472)" opacity="0.7" />
+            <rect x="20" y="92" width="6" height="4" rx="1" fill="#D4A242" transform="rotate(18 20 92)" opacity="0.72" />
+            <rect x="272" y="84" width="7" height="4.5" rx="1" fill="#E2B95F" transform="rotate(-24 272 84)" opacity="0.76" />
+            <rect x="18" y="236" width="5" height="5" rx="1" fill="#C9973B" transform="rotate(32 18 236)" opacity="0.62" />
+            <rect x="276" y="308" width="7" height="4" rx="1" fill="#D4A242" transform="rotate(12 276 308)" opacity="0.66" />
+            <rect x="28" y="426" width="7" height="4" rx="1" fill="#E2B95F" transform="rotate(-18 28 426)" opacity="0.72" />
+            <rect x="262" y="476" width="6" height="6" rx="1" fill="#C9973B" transform="rotate(28 262 476)" opacity="0.7" />
           </svg>
           <div class="card-glare" aria-hidden="true"></div>
 
@@ -1597,12 +1650,12 @@
       <div class="story-card-stage">
         <div class="story-card" id="detail-story-card">
           <svg class="gold-flecks" viewBox="0 0 300 533" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="24" y="34" width="6" height="4" rx="1" fill="#D4A242" transform="rotate(18 24 34)" opacity="0.72" />
-            <rect x="262" y="54" width="8" height="5" rx="1" fill="#E2B95F" transform="rotate(-24 262 54)" opacity="0.76" />
-            <rect x="18" y="220" width="5" height="5" rx="1" fill="#C9973B" transform="rotate(32 18 220)" opacity="0.62" />
-            <rect x="274" y="302" width="7" height="4" rx="1" fill="#D4A242" transform="rotate(12 274 302)" opacity="0.66" />
-            <rect x="34" y="428" width="8" height="4" rx="1" fill="#E2B95F" transform="rotate(-18 34 428)" opacity="0.72" />
-            <rect x="252" y="472" width="6" height="6" rx="1" fill="#C9973B" transform="rotate(28 252 472)" opacity="0.7" />
+            <rect x="20" y="92" width="6" height="4" rx="1" fill="#D4A242" transform="rotate(18 20 92)" opacity="0.72" />
+            <rect x="272" y="84" width="7" height="4.5" rx="1" fill="#E2B95F" transform="rotate(-24 272 84)" opacity="0.76" />
+            <rect x="18" y="236" width="5" height="5" rx="1" fill="#C9973B" transform="rotate(32 18 236)" opacity="0.62" />
+            <rect x="276" y="308" width="7" height="4" rx="1" fill="#D4A242" transform="rotate(12 276 308)" opacity="0.66" />
+            <rect x="28" y="426" width="7" height="4" rx="1" fill="#E2B95F" transform="rotate(-18 28 426)" opacity="0.72" />
+            <rect x="262" y="476" width="6" height="6" rx="1" fill="#C9973B" transform="rotate(28 262 476)" opacity="0.7" />
           </svg>
           <div class="card-glare" aria-hidden="true"></div>
           <div class="b2-inner-frame">

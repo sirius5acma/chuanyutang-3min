@@ -138,12 +138,29 @@
     .guide-steps a { color: var(--vermilion); font-weight: 700; }
 
     .panel { display: none; }
-    .panel.is-active { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
-    .panel-cards.is-active { grid-template-columns: 280px 1fr 316px; }
+    .panel.is-active { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: stretch; }
+    .panel-cards.is-active { grid-template-columns: 296px 1fr 312px; }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1040px) {
+      .panel-cards.is-active { grid-template-columns: 268px 1fr 296px; gap: 14px; }
+    }
+
+    @media (max-width: 960px) {
       .panel.is-active,
-      .panel-cards.is-active { grid-template-columns: 1fr; }
+      .panel-cards.is-active { grid-template-columns: 1fr; align-items: start; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { position: static; padding: 12px 14px; }
+      .topbar-inner { gap: 8px; }
+      .brand { width: 100%; gap: 8px; }
+      .brand-mark { width: 28px; height: 28px; font-size: 14px; flex-shrink: 0; }
+      .brand h1 { font-size: 15.5px; line-height: 1.35; }
+      .tabs { gap: 6px; }
+      .tab-btn { padding: 6px 12px; font-size: 13px; }
+      .back-link { padding: 6px 10px; font-size: 12.5px; }
+      .container { padding: 14px; gap: 14px; }
+      .box { padding: 14px; }
     }
 
     .box {
@@ -157,14 +174,14 @@
       box-shadow: 0 6px 20px rgba(54, 38, 22, 0.06);
     }
 
-    .box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .box-title { margin: 0; font-family: var(--font-serif); font-size: 15.5px; font-weight: 900; color: var(--sage-deep); }
+    .box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .box-title { margin: 0; font-family: var(--font-serif); font-size: 15.5px; font-weight: 900; color: var(--sage-deep); white-space: nowrap; }
 
     /* Filter Pills for Dual Collection */
     .filter-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      gap: 4px;
       background: var(--elevated);
       padding: 3px;
       border-radius: 9px;
@@ -172,13 +189,14 @@
     }
 
     .filter-pill {
-      padding: 5px 6px;
+      padding: 5px 4px;
       border-radius: 7px;
       border: none;
       background: transparent;
       color: var(--ink-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
 
@@ -186,7 +204,7 @@
     .filter-pill.is-active[data-filter="jiujiu"] { background: var(--sage-deep); }
     .filter-pill.is-active[data-filter="food"] { background: var(--copper); }
 
-    .item-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
+    .item-list { display: flex; flex-direction: column; gap: 8px; max-height: 600px; overflow-y: auto; padding-right: 3px; padding-bottom: 4px; }
 
     .list-row {
       display: flex;
@@ -230,13 +248,15 @@
       font-family: var(--font-serif);
       font-size: 13.5px;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
     }
     .btn-primary { background: var(--ink); color: #faf5ec; border-color: transparent; }
     .btn-danger { background: rgba(185, 56, 42, 0.1); color: var(--vermilion); border-color: rgba(185, 56, 42, 0.42); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.is-full { grid-column: 1 / -1; }
     .field label { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
@@ -250,31 +270,51 @@
       color: var(--ink);
       font-family: inherit;
       font-size: 14px;
+      line-height: 1.4;
     }
+    input[type="text"], select { height: 42px; }
     textarea { resize: vertical; min-height: 76px; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage); }
 
     .hint { font-size: 11.5px; color: var(--ink-muted); }
-    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; margin-top: auto; border-top: 1px solid var(--border); }
 
-    /* Live Style B2 + A Bottom Mini 9:16 Card Preview (Sage for Jiujiu, Copper for Food) */
+    /* Live Style B2 + A Bottom Mini 9:16 Card Preview (Synced with index.html) */
     .preview-card {
+      --p-frame: var(--sage-deep);
+      --p-notch-bg: #f4ece0;
       width: 100%;
-      max-width: 280px;
-      margin: 0 auto;
+      max-width: 274px;
+      margin: auto;
       aspect-ratio: 9 / 16;
       border-radius: 15px;
       padding: 10px;
       background: linear-gradient(180deg, #faf6ee 0%, #f1e9dc 100%);
-      border: 1.5px solid #c69a45;
+      border: 1.5px solid #cfc2ad;
       box-shadow: 0 12px 28px rgba(54, 38, 22, 0.14);
       display: flex;
       flex-direction: column;
     }
 
+    .preview-card.is-food { --p-frame: var(--copper); }
+    .preview-card.rarity-R { border-color: #7c9784; }
+    .preview-card.is-food.rarity-R { border-color: #b4845a; }
+    .preview-card.rarity-SR {
+      --p-frame: #9e7428;
+      --p-notch-bg: #f5ecd8;
+      background: linear-gradient(180deg, #fcf8f0 0%, #f2e8d4 100%);
+      border-color: #c69a45;
+    }
+    .preview-card.rarity-SSR {
+      --p-frame: #9b6b1c;
+      --p-notch-bg: #f5e6c6;
+      background: linear-gradient(165deg, #fdf8ec 0%, #f2e1be 54%, #f8efda 100%);
+      border: 2px solid #bf8b2c;
+    }
+
     .preview-inner {
       flex: 1;
-      border: 1.8px solid var(--sage-deep);
+      border: 1.8px solid var(--p-frame);
       border-radius: 9px;
       padding: 8px 9px;
       display: flex;
@@ -282,31 +322,33 @@
       justify-content: space-between;
     }
 
-    .preview-card.is-food .preview-inner { border-color: var(--copper); }
-
     .preview-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-bottom: 5px;
-      border-bottom: 1.2px solid var(--sage-deep);
+      border-bottom: 1.2px solid var(--p-frame);
       font-family: var(--font-serif);
       font-size: 10px;
       font-weight: 900;
-      color: var(--sage-deep);
+      color: var(--p-frame);
     }
-
-    .preview-card.is-food .preview-top { border-bottom-color: var(--copper); color: var(--copper); }
 
     .preview-badge {
       padding: 1px 7px;
       border-radius: 3px;
-      background: var(--vermilion);
-      color: #fff8f0;
       font-size: 9.5px;
+      font-weight: 900;
+      background: #e8dfd0;
+      color: #544639;
+      border: 1px solid #bfb19c;
     }
+    .preview-badge.rarity-R { background: var(--sage-deep); color: #f6f0e4; border-color: transparent; }
+    .preview-card.is-food .preview-badge.rarity-R { background: var(--copper); color: #fff8f0; }
+    .preview-badge.rarity-SR { background: var(--vermilion); color: #fff8f0; border-color: transparent; }
+    .preview-badge.rarity-SSR { background: linear-gradient(135deg, #c9973b, #95651a); color: #fffaf0; border-color: transparent; }
 
-    .preview-stamp-stage { position: relative; width: 90%; margin: 6px auto 4px; }
+    .preview-stamp-stage { position: relative; width: 88%; margin: 6px auto 4px; }
     .preview-photo-wrap { padding: 5px; background: #fffdf8; border: 2px dotted #bfb19c; transform: rotate(-1.2deg); }
     .preview-photo-wrap img { width: 100%; aspect-ratio: 1 / 0.88; object-fit: cover; object-position: 50% 4%; display: block; }
 
@@ -314,34 +356,73 @@
       position: absolute;
       right: -10px;
       bottom: -10px;
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       border: 1.5px solid rgba(185, 56, 42, 0.78);
-      background: rgba(250, 246, 238, 0.86);
+      background: rgba(250, 246, 238, 0.88);
       color: var(--vermilion);
+      box-shadow: inset 0 0 0 2.5px rgba(250, 246, 238, 0.75), inset 0 0 0 3.5px rgba(185, 56, 42, 0.42);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      font-family: var(--font-serif);
       font-size: 7.5px;
       font-weight: 900;
       line-height: 1.2;
       transform: rotate(-12deg);
     }
+    .preview-postmark .pm-date {
+      font-family: var(--font-sans);
+      font-size: 8px;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px;
+      margin: 1px 0;
+    }
+    .preview-postmark .pm-time { font-family: var(--font-sans); font-size: 8.5px; }
 
-    .preview-card.is-food .preview-postmark { border-color: rgba(140, 74, 31, 0.82); color: var(--copper); }
+    .preview-card.is-food .preview-postmark {
+      border-color: rgba(140, 74, 31, 0.82);
+      color: var(--copper);
+      box-shadow: inset 0 0 0 2.5px rgba(250, 246, 238, 0.75), inset 0 0 0 3.5px rgba(140, 74, 31, 0.44);
+    }
 
     .preview-tag { font-size: 9.5px; font-weight: 700; color: var(--amber); text-align: center; }
-    .preview-title { margin: 2px 0 4px; font-family: var(--font-serif); font-size: 16px; font-weight: 900; text-align: center; color: var(--ink); }
-    .preview-quote { margin: 0; font-family: var(--font-serif); font-size: 10.5px; text-align: center; color: #3a2e25; line-height: 1.5; padding: 6px 8px; border-radius: 6px; background: rgba(63, 93, 74, 0.07); }
+    .preview-title { margin: 2px 0 4px; font-family: var(--font-serif); font-size: 16px; font-weight: 900; text-align: center; color: var(--ink); line-height: 1.25; }
+    .preview-quote { margin: 0; font-family: var(--font-serif); font-size: 10.5px; text-align: center; color: #3a2e25; line-height: 1.5; padding: 6px 8px; border-radius: 6px; background: rgba(63, 93, 74, 0.07); text-wrap: balance; }
     .preview-card.is-food .preview-quote { background: rgba(140, 74, 31, 0.07); }
+    .preview-card.rarity-SSR .preview-quote { background: rgba(198, 154, 69, 0.11); }
 
-    .preview-stub { border-top: 1.3px dashed rgba(63, 93, 74, 0.42); padding-top: 6px; text-align: center; font-size: 8.5px; color: var(--ink-muted); }
-    .preview-card.is-food .preview-stub { border-top-color: rgba(140, 74, 31, 0.42); }
+    .preview-divider {
+      position: relative;
+      margin: 2px -9px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+    }
+    .preview-divider::before,
+    .preview-divider::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 14px;
+      background-color: var(--p-notch-bg);
+      border: 1.8px solid var(--p-frame);
+      top: 0;
+    }
+    .preview-divider::before { left: -2px; border-left: none; border-radius: 0 14px 14px 0; }
+    .preview-divider::after { right: -2px; border-right: none; border-radius: 14px 0 0 14px; }
+    .preview-dash { width: 100%; margin: 0 12px; border-top: 1.3px dashed rgba(63, 93, 74, 0.42); }
+    .preview-card.is-food .preview-dash { border-top-color: rgba(140, 74, 31, 0.42); }
+    .preview-card.rarity-SSR .preview-dash { border-top-color: rgba(165, 118, 34, 0.52); }
+
+    .preview-stub { padding-top: 2px; text-align: center; font-size: 8.5px; line-height: 1.4; color: var(--ink-muted); }
     .preview-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--sage-deep); color: #faf5ec; font-size: 9.5px; font-weight: 700; margin-bottom: 3px; }
     .preview-card.is-food .preview-pill { background: var(--copper); }
-    .preview-stub strong { display: block; color: var(--vermilion); font-size: 10.5px; }
+    .preview-card.rarity-SSR .preview-pill { background: linear-gradient(135deg, #9d6f20, #784f0f); }
+    .preview-stub strong { display: block; color: var(--vermilion); font-size: 10.5px; margin-top: 1px; }
 
     .opt-editor-list { display: flex; flex-direction: column; gap: 8px; }
     .opt-editor-row { display: flex; align-items: center; gap: 8px; }
@@ -400,13 +481,13 @@
     <section id="panel-cards" class="panel panel-cards is-active">
       <div class="box">
         <div class="box-head">
-          <h2 class="box-title" id="cards-count-title">雙圖鑑（0 張）</h2>
+          <h2 class="box-title" id="cards-count-title">雙圖鑑卡片</h2>
           <button type="button" class="btn btn-primary btn-sm" id="btn-add-card">＋ 新增卡片</button>
         </div>
         <div class="filter-pills" role="tablist" aria-label="篩選圖鑑">
-          <button type="button" class="filter-pill is-active" data-filter="all">全部</button>
-          <button type="button" class="filter-pill" data-filter="jiujiu">🐾 酒酒</button>
-          <button type="button" class="filter-pill" data-filter="food">🍲 美食</button>
+          <button type="button" class="filter-pill is-active" data-filter="all" id="pill-all">全部 0</button>
+          <button type="button" class="filter-pill" data-filter="jiujiu" id="pill-jiujiu">🐾 酒酒 0</button>
+          <button type="button" class="filter-pill" data-filter="food" id="pill-food">🍲 美食 0</button>
         </div>
         <div class="item-list" id="cards-list"></div>
       </div>
@@ -493,8 +574,8 @@
               </div>
               <div class="preview-postmark" aria-hidden="true">
                 <span id="prev-pm-shop">川魚堂</span>
-                <span id="prev-pm-date">12/25</span>
-                <span id="prev-pm-time">01:12</span>
+                <span class="pm-date" id="prev-pm-date">12/25</span>
+                <span class="pm-time" id="prev-pm-time">01:12</span>
               </div>
             </div>
             <div>
@@ -502,9 +583,12 @@
               <h3 class="preview-title" id="prev-name">呼呼大睡的酒酒</h3>
               <p class="preview-quote" id="prev-quote">「你先吃，我再睡五分鐘。鍋滾了再叫我。」</p>
             </div>
+            <div class="preview-divider" aria-hidden="true">
+              <div class="preview-dash"></div>
+            </div>
             <div class="preview-stub">
               <span class="preview-pill">答對 3/3 題｜第 1 次深夜報到</span>
-              <div>川魚堂 藥膳火鍋｜17:00–01:00｜秀朗橋站 2 號出口</div>
+              <div style="text-wrap:balance;">川魚堂 藥膳火鍋｜17:00–01:00（週三公休）｜<span style="white-space:nowrap;">秀朗橋站 2 號出口</span></div>
               <strong>@riverfishsugar</strong>
             </div>
           </div>
@@ -638,7 +722,10 @@
       function renderCardsList() {
         const jCount = cards.filter((c) => (c.collection || 'jiujiu') === 'jiujiu').length;
         const fCount = cards.filter((c) => c.collection === 'food').length;
-        document.getElementById('cards-count-title').textContent = `雙圖鑑（酒酒 ${jCount}｜美食 ${fCount}）`;
+        document.getElementById('cards-count-title').textContent = '雙圖鑑卡片';
+        document.getElementById('pill-all').textContent = `全部 ${cards.length}`;
+        document.getElementById('pill-jiujiu').textContent = `🐾 酒酒 ${jCount}`;
+        document.getElementById('pill-food').textContent = `🍲 美食 ${fCount}`;
 
         const list = document.getElementById('cards-list');
         list.innerHTML = '';
@@ -687,11 +774,14 @@
         if (!c) return;
         const col = c.collection === 'food' ? 'food' : 'jiujiu';
         const isFood = col === 'food';
+        const rarity = c.rarity || 'N';
         const previewCard = document.getElementById('preview-card');
-        previewCard.classList.toggle('is-food', isFood);
+        previewCard.className = `preview-card rarity-${rarity}` + (isFood ? ' is-food' : '');
 
         document.getElementById('prev-code').textContent = `川魚堂・${isFood ? '食味' : '酒酒'} ${c.code || 'NO.00'}`;
-        document.getElementById('prev-rarity').textContent = RARITY_LABELS[c.rarity] || c.rarity;
+        const prevBadge = document.getElementById('prev-rarity');
+        prevBadge.className = `preview-badge rarity-${rarity}`;
+        prevBadge.textContent = RARITY_LABELS[rarity] || rarity;
         document.getElementById('prev-pm-shop').textContent = isFood ? '川魚堂味' : '川魚堂';
         document.getElementById('prev-tag').textContent = `— ${c.tag || (isFood ? '深夜好味' : '值班中')} —`;
         document.getElementById('prev-name').textContent = c.name || '未命名卡片';
