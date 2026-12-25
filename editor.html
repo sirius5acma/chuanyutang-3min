@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F4EFE6" />
-  <title>川魚堂｜圖鑑與題庫管理小工具（Demo）</title>
+  <title>川魚堂｜雙圖鑑與題庫管理小工具（Demo）</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4EFE6'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23B9382A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B9382A' font-size='32' font-weight='900' font-family='serif'%3E%E5%B7%9D%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +18,7 @@
       --ink-muted: #766758;
       --sage: #3f5d4a;
       --sage-deep: #2b4234;
+      --copper: #8c4a1f;
       --amber: #b86c28;
       --vermilion: #b9382a;
       --border: rgba(36, 28, 22, 0.14);
@@ -73,13 +74,7 @@
       background: rgba(185, 56, 42, 0.06);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 18px;
-      letter-spacing: 0.05em;
-    }
-
+    .brand h1 { margin: 0; font-family: var(--font-serif); font-size: 18px; letter-spacing: 0.05em; }
     .tabs { display: flex; gap: 8px; }
 
     .tab-btn {
@@ -92,14 +87,9 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
 
-    .tab-btn.is-active {
-      background: var(--ink);
-      color: #faf5ec;
-      border-color: transparent;
-    }
+    .tab-btn.is-active { background: var(--ink); color: #faf5ec; border-color: transparent; }
 
     .back-link {
       font-family: var(--font-serif);
@@ -133,7 +123,6 @@
       flex-direction: column;
       gap: 4px;
     }
-
     .demo-notice strong { color: var(--vermilion); font-size: 14px; }
 
     .guide-box {
@@ -144,32 +133,13 @@
       font-size: 13.5px;
       color: #473a2f;
     }
-
-    .guide-box summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--sage-deep);
-      list-style: none;
-    }
-
-    .guide-steps {
-      margin: 10px 0 0;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .guide-box summary { cursor: pointer; font-weight: 700; color: var(--sage-deep); list-style: none; }
+    .guide-steps { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
     .guide-steps a { color: var(--vermilion); font-weight: 700; }
 
     .panel { display: none; }
-    .panel.is-active {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .panel-cards.is-active { grid-template-columns: 270px 1fr 316px; }
+    .panel.is-active { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+    .panel-cards.is-active { grid-template-columns: 280px 1fr 316px; }
 
     @media (max-width: 980px) {
       .panel.is-active,
@@ -187,28 +157,36 @@
       box-shadow: 0 6px 20px rgba(54, 38, 22, 0.06);
     }
 
-    .box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .box-title { margin: 0; font-family: var(--font-serif); font-size: 15.5px; font-weight: 900; color: var(--sage-deep); }
+
+    /* Filter Pills for Dual Collection */
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--elevated);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
     }
 
-    .box-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 15.5px;
-      font-weight: 900;
-      color: var(--sage-deep);
+    .filter-pill {
+      padding: 5px 6px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 540px;
-      overflow-y: auto;
-    }
+    .filter-pill.is-active { background: var(--ink); color: #faf5ec; }
+    .filter-pill.is-active[data-filter="jiujiu"] { background: var(--sage-deep); }
+    .filter-pill.is-active[data-filter="food"] { background: var(--copper); }
+
+    .item-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
 
     .list-row {
       display: flex;
@@ -221,14 +199,9 @@
       cursor: pointer;
       text-align: left;
       color: var(--ink);
-      transition: all 0.16s ease;
     }
-
     .list-row:hover { border-color: var(--sage); }
-    .list-row.is-selected {
-      border-color: var(--sage-deep);
-      background: rgba(63, 93, 74, 0.12);
-    }
+    .list-row.is-selected { border-color: var(--sage-deep); background: rgba(63, 93, 74, 0.12); }
 
     .list-thumb {
       width: 40px;
@@ -241,14 +214,7 @@
     }
 
     .list-info { min-width: 0; flex: 1; }
-    .list-name {
-      font-family: var(--font-serif);
-      font-size: 13.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .list-name { font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .list-meta { font-size: 11.5px; color: var(--ink-muted); }
 
     .btn {
@@ -265,35 +231,15 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
-
-    .btn-primary {
-      background: var(--ink);
-      color: #faf5ec;
-      border-color: transparent;
-    }
-    .btn-danger {
-      background: rgba(185, 56, 42, 0.1);
-      color: var(--vermilion);
-      border-color: rgba(185, 56, 42, 0.42);
-    }
+    .btn-primary { background: var(--ink); color: #faf5ec; border-color: transparent; }
+    .btn-danger { background: rgba(185, 56, 42, 0.1); color: var(--vermilion); border-color: rgba(185, 56, 42, 0.42); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.is-full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
 
     input[type="text"], select, textarea {
       width: 100%;
@@ -305,21 +251,13 @@
       font-family: inherit;
       font-size: 14px;
     }
-
     textarea { resize: vertical; min-height: 76px; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage); }
 
     .hint { font-size: 11.5px; color: var(--ink-muted); }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Live Style B2 + A Bottom Mini 9:16 Card Preview */
+    /* Live Style B2 + A Bottom Mini 9:16 Card Preview (Sage for Jiujiu, Copper for Food) */
     .preview-card {
       width: 100%;
       max-width: 280px;
@@ -344,6 +282,8 @@
       justify-content: space-between;
     }
 
+    .preview-card.is-food .preview-inner { border-color: var(--copper); }
+
     .preview-top {
       display: flex;
       justify-content: space-between;
@@ -351,10 +291,12 @@
       padding-bottom: 5px;
       border-bottom: 1.2px solid var(--sage-deep);
       font-family: var(--font-serif);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
       color: var(--sage-deep);
     }
+
+    .preview-card.is-food .preview-top { border-bottom-color: var(--copper); color: var(--copper); }
 
     .preview-badge {
       padding: 1px 7px;
@@ -364,26 +306,9 @@
       font-size: 9.5px;
     }
 
-    .preview-stamp-stage {
-      position: relative;
-      width: 90%;
-      margin: 6px auto 4px;
-    }
-
-    .preview-photo-wrap {
-      padding: 5px;
-      background: #fffdf8;
-      border: 2px dotted #bfb19c;
-      transform: rotate(-1.2deg);
-    }
-
-    .preview-photo-wrap img {
-      width: 100%;
-      aspect-ratio: 1 / 0.88;
-      object-fit: cover;
-      object-position: 50% 4%;
-      display: block;
-    }
+    .preview-stamp-stage { position: relative; width: 90%; margin: 6px auto 4px; }
+    .preview-photo-wrap { padding: 5px; background: #fffdf8; border: 2px dotted #bfb19c; transform: rotate(-1.2deg); }
+    .preview-photo-wrap img { width: 100%; aspect-ratio: 1 / 0.88; object-fit: cover; object-position: 50% 4%; display: block; }
 
     .preview-postmark {
       position: absolute;
@@ -399,64 +324,24 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 8px;
+      font-size: 7.5px;
       font-weight: 900;
       line-height: 1.2;
       transform: rotate(-12deg);
     }
 
-    .preview-tag {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--amber);
-      text-align: center;
-    }
+    .preview-card.is-food .preview-postmark { border-color: rgba(140, 74, 31, 0.82); color: var(--copper); }
 
-    .preview-title {
-      margin: 2px 0 4px;
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 900;
-      text-align: center;
-      color: var(--ink);
-    }
+    .preview-tag { font-size: 9.5px; font-weight: 700; color: var(--amber); text-align: center; }
+    .preview-title { margin: 2px 0 4px; font-family: var(--font-serif); font-size: 16px; font-weight: 900; text-align: center; color: var(--ink); }
+    .preview-quote { margin: 0; font-family: var(--font-serif); font-size: 10.5px; text-align: center; color: #3a2e25; line-height: 1.5; padding: 6px 8px; border-radius: 6px; background: rgba(63, 93, 74, 0.07); }
+    .preview-card.is-food .preview-quote { background: rgba(140, 74, 31, 0.07); }
 
-    .preview-quote {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 10.5px;
-      text-align: center;
-      color: #3a2e25;
-      line-height: 1.5;
-      padding: 6px 8px;
-      border-radius: 6px;
-      background: rgba(63, 93, 74, 0.07);
-    }
-
-    .preview-stub {
-      border-top: 1.3px dashed rgba(63, 93, 74, 0.42);
-      padding-top: 6px;
-      text-align: center;
-      font-size: 8.5px;
-      color: var(--ink-muted);
-    }
-
-    .preview-pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--sage-deep);
-      color: #faf5ec;
-      font-size: 9.5px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .preview-stub strong {
-      display: block;
-      color: var(--vermilion);
-      font-size: 10.5px;
-    }
+    .preview-stub { border-top: 1.3px dashed rgba(63, 93, 74, 0.42); padding-top: 6px; text-align: center; font-size: 8.5px; color: var(--ink-muted); }
+    .preview-card.is-food .preview-stub { border-top-color: rgba(140, 74, 31, 0.42); }
+    .preview-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--sage-deep); color: #faf5ec; font-size: 9.5px; font-weight: 700; margin-bottom: 3px; }
+    .preview-card.is-food .preview-pill { background: var(--copper); }
+    .preview-stub strong { display: block; color: var(--vermilion); font-size: 10.5px; }
 
     .opt-editor-list { display: flex; flex-direction: column; gap: 8px; }
     .opt-editor-row { display: flex; align-items: center; gap: 8px; }
@@ -486,10 +371,10 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark">川</span>
-        <h1>川魚堂｜圖鑑與題庫管理小工具（Demo）</h1>
+        <h1>川魚堂｜雙圖鑑與題庫管理小工具（Demo）</h1>
       </div>
       <div class="tabs">
-        <button type="button" class="tab-btn is-active" id="tab-cards">圖鑑卡片管理</button>
+        <button type="button" class="tab-btn is-active" id="tab-cards">雙圖鑑卡片管理</button>
         <button type="button" class="tab-btn" id="tab-questions">題庫管理</button>
       </div>
       <a class="back-link" href="./index.html">← 回到小遊戲首頁</a>
@@ -499,15 +384,15 @@
   <main class="container">
     <div class="demo-notice" role="note">
       <strong>🔒 展示模式（Demo）說明：正式上線建議改部署至 Vercel</strong>
-      <span>本編輯頁目前放在 GitHub Pages 僅供展示「未來免寫程式即可擴充圖鑑與題庫」的操作方式（本頁本身不會直接寫入伺服器）。<strong>正式對外營運時，建議改部署至 Vercel 搭配 Private 私有倉庫</strong>，並為管理後台加上登入驗證／密碼保護或改串接雲端表單（如 Notion / Google Sheets），確保一般顧客無法存取編輯介面。</span>
+      <span>本編輯頁目前放在 GitHub Pages 僅供展示「未來免寫程式即可同時擴充酒酒圖鑑、美食圖鑑與題庫」的操作方式（本頁本身不會直接寫入伺服器）。<strong>正式對外營運時，建議改部署至 Vercel 搭配 Private 私有倉庫</strong>，並為管理後台加上登入驗證／密碼保護或改串接雲端表單（如 Notion / Google Sheets），確保一般顧客無法存取編輯介面。</span>
     </div>
 
     <details class="guide-box" open>
-      <summary>📖 免寫程式！3 步驟更新新卡片或新題目（點此展開／收合）</summary>
+      <summary>📖 免寫程式！3 步驟更新雙圖鑑或新題目（點此展開／收合）</summary>
       <ol class="guide-steps">
-        <li><strong>上傳新照片（新增卡面時）</strong>：把酒酒的新照片上傳到倉庫的 <a href="https://github.com/sirius5acma/chuanyutang-3min/upload/main/images" target="_blank" rel="noopener">images/ 資料夾</a>（檔名建議用英文，例如 <code>jiujiu-09.jpg</code>）。</li>
-        <li><strong>在下方表單新增或修改</strong>：改完直接看右側即時預覽，確認沒問題就點「一鍵複製 JSON」或「下載 JSON」。</li>
-        <li><strong>覆蓋檔案即上線</strong>：打開倉庫的 <a href="https://github.com/sirius5acma/chuanyutang-3min/edit/main/data/cards.json" target="_blank" rel="noopener">data/cards.json</a>（或 <a href="https://github.com/sirius5acma/chuanyutang-3min/edit/main/data/questions.json" target="_blank" rel="noopener">data/questions.json</a>），全選貼上按 <strong>Commit changes</strong>，網站就會自動更新（總張數與集章格數皆會自動調整）！</li>
+        <li><strong>上傳新照片（新增卡面時）</strong>：把酒酒或美食照片上傳到倉庫的 <a href="https://github.com/sirius5acma/chuanyutang-3min/upload/main/images" target="_blank" rel="noopener">images/ 資料夾</a>（檔名建議用英文，例如 <code>food-07.jpg</code>）。</li>
+        <li><strong>在下方表單新增或修改</strong>：選擇所屬圖鑑（酒酒值班冊／深夜美食帖），右側立即預覽對應邊框色與 9:16 郵票卡面。</li>
+        <li><strong>覆蓋檔案即上線</strong>：點「一鍵複製 JSON」，打開倉庫的 <a href="https://github.com/sirius5acma/chuanyutang-3min/edit/main/data/cards.json" target="_blank" rel="noopener">data/cards.json</a>（或 <a href="https://github.com/sirius5acma/chuanyutang-3min/edit/main/data/questions.json" target="_blank" rel="noopener">data/questions.json</a>），全選貼上按 <strong>Commit changes</strong> 即可自動更新！</li>
       </ol>
     </details>
 
@@ -515,8 +400,13 @@
     <section id="panel-cards" class="panel panel-cards is-active">
       <div class="box">
         <div class="box-head">
-          <h2 class="box-title" id="cards-count-title">目前圖鑑（0 張）</h2>
+          <h2 class="box-title" id="cards-count-title">雙圖鑑（0 張）</h2>
           <button type="button" class="btn btn-primary btn-sm" id="btn-add-card">＋ 新增卡片</button>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="篩選圖鑑">
+          <button type="button" class="filter-pill is-active" data-filter="all">全部</button>
+          <button type="button" class="filter-pill" data-filter="jiujiu">🐾 酒酒</button>
+          <button type="button" class="filter-pill" data-filter="food">🍲 美食</button>
         </div>
         <div class="item-list" id="cards-list"></div>
       </div>
@@ -527,9 +417,16 @@
           <button type="button" class="btn btn-danger btn-sm" id="btn-delete-card">刪除此卡</button>
         </div>
         <div class="form-grid">
+          <div class="field is-full">
+            <label for="card-collection">所屬圖鑑</label>
+            <select id="card-collection">
+              <option value="jiujiu">🐾 酒酒值班冊（藥草墨綠框）</option>
+              <option value="food">🍲 深夜美食帖（暖銅焦茶框）</option>
+            </select>
+          </div>
           <div class="field">
             <label for="card-code">卡片編號</label>
-            <input type="text" id="card-code" placeholder="例如 NO.09" />
+            <input type="text" id="card-code" placeholder="例如 NO.09 或 食.07" />
           </div>
           <div class="field">
             <label for="card-rarity">稀有度</label>
@@ -541,20 +438,20 @@
             </select>
           </div>
           <div class="field is-full">
-            <label for="card-name">角色名稱</label>
-            <input type="text" id="card-name" placeholder="例如：偷喝藥膳湯的酒酒" />
+            <label for="card-name">卡片名稱</label>
+            <input type="text" id="card-name" placeholder="例如：溫潤養生藥膳鍋" />
           </div>
           <div class="field">
             <label for="card-tag">特色副標</label>
-            <input type="text" id="card-tag" placeholder="例如：冬季限定值班" />
+            <input type="text" id="card-tag" placeholder="例如：每日限量 20 鍋" />
           </div>
           <div class="field">
             <label for="card-icon">代表圖示（Emoji）</label>
-            <input type="text" id="card-icon" placeholder="例如 🐾" />
+            <input type="text" id="card-icon" placeholder="例如 🍲" />
           </div>
           <div class="field is-full">
-            <label for="card-quote">深夜語錄</label>
-            <textarea id="card-quote" placeholder="輸入溫暖或搞笑的一句深夜語錄…"></textarea>
+            <label for="card-quote">深夜語錄／美味介紹</label>
+            <textarea id="card-quote" placeholder="輸入一句溫暖或誘人的深夜短句…"></textarea>
           </div>
           <div class="field is-full">
             <label for="card-image">照片路徑（相對倉庫根目錄）</label>
@@ -584,10 +481,10 @@
 
       <div class="box">
         <h2 class="box-title">9:16 郵票郵戳即時預覽</h2>
-        <div class="preview-card">
+        <div class="preview-card" id="preview-card">
           <div class="preview-inner">
             <div class="preview-top">
-              <span id="prev-code">川魚堂・NO.01</span>
+              <span id="prev-code">川魚堂・酒酒 NO.01</span>
               <span class="preview-badge" id="prev-rarity">日常 N</span>
             </div>
             <div class="preview-stamp-stage">
@@ -595,7 +492,7 @@
                 <img id="prev-img" src="images/placeholder-cat.jpg" alt="預覽圖" />
               </div>
               <div class="preview-postmark" aria-hidden="true">
-                <span>川魚堂</span>
+                <span id="prev-pm-shop">川魚堂</span>
                 <span id="prev-pm-date">12/25</span>
                 <span id="prev-pm-time">01:12</span>
               </div>
@@ -669,6 +566,7 @@
 
       let cards = [];
       let questions = [];
+      let currentFilter = 'all';
       let selectedCardIdx = 0;
       let selectedQIdx = 0;
       let localPreviewOverrides = {};
@@ -693,7 +591,7 @@
         const text = JSON.stringify(data, null, 2) + '\n';
         try {
           await navigator.clipboard.writeText(text);
-          toast(`已複製 ${filename}！直接到 GitHub 貼上覆蓋即可`);
+          toast(`已複製 ${filename}！直接到倉庫貼上覆蓋即可`);
         } catch (e) {
           downloadJson(data, filename);
         }
@@ -729,19 +627,32 @@
         panelCards.classList.remove('is-active');
       });
 
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          currentFilter = pill.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('is-active', p === pill));
+          renderCardsList();
+        });
+      });
+
       function renderCardsList() {
-        document.getElementById('cards-count-title').textContent = `目前圖鑑（${cards.length} 張）`;
+        const jCount = cards.filter((c) => (c.collection || 'jiujiu') === 'jiujiu').length;
+        const fCount = cards.filter((c) => c.collection === 'food').length;
+        document.getElementById('cards-count-title').textContent = `雙圖鑑（酒酒 ${jCount}｜美食 ${fCount}）`;
+
         const list = document.getElementById('cards-list');
         list.innerHTML = '';
         cards.forEach((c, idx) => {
+          const col = c.collection === 'food' ? 'food' : 'jiujiu';
+          if (currentFilter !== 'all' && col !== currentFilter) return;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'list-row' + (idx === selectedCardIdx ? ' is-selected' : '');
-          const imgSrc = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
+          const imgSrc = localPreviewOverrides[c.id] || c.image || (col === 'food' ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
           btn.innerHTML = `
             <img class="list-thumb" src="${imgSrc}" alt="" />
             <div class="list-info">
-              <div class="list-name">${c.name || '未命名卡片'}</div>
+              <div class="list-name">${col === 'food' ? '🍲' : '🐾'} ${c.name || '未命名卡片'}</div>
               <div class="list-meta">${c.code || ''} · ${c.rarity} · ${c.tag || ''}</div>
             </div>
           `;
@@ -757,13 +668,15 @@
       function loadCardForm() {
         const c = cards[selectedCardIdx];
         if (!c) return;
+        const col = c.collection === 'food' ? 'food' : 'jiujiu';
+        document.getElementById('card-collection').value = col;
         document.getElementById('card-code').value = c.code || '';
         document.getElementById('card-rarity').value = c.rarity || 'N';
         document.getElementById('card-name').value = c.name || '';
         document.getElementById('card-tag').value = c.tag || '';
-        document.getElementById('card-icon').value = c.icon || '🐾';
+        document.getElementById('card-icon').value = c.icon || (col === 'food' ? '🍲' : '🐾');
         document.getElementById('card-quote').value = c.quote || '';
-        document.getElementById('card-image').value = c.image || 'images/placeholder-cat.jpg';
+        document.getElementById('card-image').value = c.image || (col === 'food' ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
         document.getElementById('card-style').value = c.photoStyle || 'warm-sleepy';
         document.getElementById('card-local-file').value = '';
         updateCardPreview();
@@ -772,26 +685,33 @@
       function updateCardPreview() {
         const c = cards[selectedCardIdx];
         if (!c) return;
-        document.getElementById('prev-code').textContent = `川魚堂・${c.code || 'NO.00'}`;
+        const col = c.collection === 'food' ? 'food' : 'jiujiu';
+        const isFood = col === 'food';
+        const previewCard = document.getElementById('preview-card');
+        previewCard.classList.toggle('is-food', isFood);
+
+        document.getElementById('prev-code').textContent = `川魚堂・${isFood ? '食味' : '酒酒'} ${c.code || 'NO.00'}`;
         document.getElementById('prev-rarity').textContent = RARITY_LABELS[c.rarity] || c.rarity;
-        document.getElementById('prev-tag').textContent = `— ${c.tag || '值班中'} —`;
-        document.getElementById('prev-name').textContent = c.name || '未命名角色';
+        document.getElementById('prev-pm-shop').textContent = isFood ? '川魚堂味' : '川魚堂';
+        document.getElementById('prev-tag').textContent = `— ${c.tag || (isFood ? '深夜好味' : '值班中')} —`;
+        document.getElementById('prev-name').textContent = c.name || '未命名卡片';
         document.getElementById('prev-quote').textContent = `「${c.quote || ''}」`;
-        document.getElementById('prev-img').src = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
+        document.getElementById('prev-img').src = localPreviewOverrides[c.id] || c.image || (isFood ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
         updateLivePreviewClock();
       }
 
-      ['card-code', 'card-rarity', 'card-name', 'card-tag', 'card-icon', 'card-quote', 'card-image', 'card-style'].forEach((id) => {
+      ['card-collection', 'card-code', 'card-rarity', 'card-name', 'card-tag', 'card-icon', 'card-quote', 'card-image', 'card-style'].forEach((id) => {
         document.getElementById(id).addEventListener('input', () => {
           const c = cards[selectedCardIdx];
           if (!c) return;
+          c.collection = document.getElementById('card-collection').value;
           c.code = document.getElementById('card-code').value.trim();
           c.rarity = document.getElementById('card-rarity').value;
           c.name = document.getElementById('card-name').value.trim();
           c.tag = document.getElementById('card-tag').value.trim();
           c.icon = document.getElementById('card-icon').value.trim() || '🐾';
           c.quote = document.getElementById('card-quote').value.trim();
-          c.image = document.getElementById('card-image').value.trim() || 'images/placeholder-cat.jpg';
+          c.image = document.getElementById('card-image').value.trim() || (c.collection === 'food' ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
           c.photoStyle = document.getElementById('card-style').value;
           updateCardPreview();
           renderCardsList();
@@ -811,30 +731,33 @@
       });
 
       document.getElementById('btn-add-card').addEventListener('click', () => {
-        const nextId = cards.reduce((m, c) => Math.max(m, Number(c.id) || 0), 0) + 1;
-        const padded = String(nextId).padStart(2, '0');
+        const targetCol = currentFilter === 'food' ? 'food' : 'jiujiu';
+        const isFood = targetCol === 'food';
+        const colCards = cards.filter((c) => (c.collection || 'jiujiu') === targetCol);
+        const nextNum = colCards.length + 1;
+        const padded = String(nextNum).padStart(2, '0');
+        const nextId = cards.reduce((m, c) => Math.max(m, Number(c.id) || 0), isFood ? 100 : 0) + 1;
+
         cards.push({
           id: nextId,
-          code: `NO.${padded}`,
+          collection: targetCol,
+          code: isFood ? `食.${padded}` : `NO.${padded}`,
           rarity: 'R',
-          name: '新登場的酒酒',
-          tag: '限定值班中',
-          quote: '今晚湯頭剛好，趁熱喝一口吧。',
-          image: 'images/placeholder-cat.jpg',
+          name: isFood ? '新登場的深夜好味' : '新登場的酒酒',
+          tag: isFood ? '限定美味' : '限定值班中',
+          quote: isFood ? '這一口熱湯，是深夜最溫柔的犒賞。' : '今晚湯頭剛好，趁熱喝一口吧。',
+          image: isFood ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg',
           photoStyle: 'warm-sleepy',
-          icon: '🐾'
+          icon: isFood ? '🍲' : '🐾'
         });
         selectedCardIdx = cards.length - 1;
         renderCardsList();
         loadCardForm();
-        toast('已新增一張卡片！');
+        toast(`已新增一張${isFood ? '美食' : '酒酒'}卡片！`);
       });
 
       document.getElementById('btn-delete-card').addEventListener('click', () => {
-        if (cards.length <= 1) {
-          toast('至少需要保留一張卡片喔！');
-          return;
-        }
+        if (cards.length <= 1) { toast('至少需要保留一張卡片喔！'); return; }
         cards.splice(selectedCardIdx, 1);
         selectedCardIdx = Math.max(0, selectedCardIdx - 1);
         renderCardsList();

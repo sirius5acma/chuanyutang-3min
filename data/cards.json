@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "collection": "jiujiu",
     "code": "NO.01",
     "rarity": "N",
     "name": "呼呼大睡的酒酒",
@@ -12,6 +13,7 @@
   },
   {
     "id": 2,
+    "collection": "jiujiu",
     "code": "NO.02",
     "rarity": "N",
     "name": "吧台角落的酒酒",
@@ -23,6 +25,7 @@
   },
   {
     "id": 3,
+    "collection": "jiujiu",
     "code": "NO.03",
     "rarity": "R",
     "name": "巡邏店內的酒酒",
@@ -34,6 +37,7 @@
   },
   {
     "id": 4,
+    "collection": "jiujiu",
     "code": "NO.04",
     "rarity": "R",
     "name": "偷看你吃鍋的酒酒",
@@ -45,6 +49,7 @@
   },
   {
     "id": 5,
+    "collection": "jiujiu",
     "code": "NO.05",
     "rarity": "R",
     "name": "深夜陪吃員酒酒",
@@ -56,6 +61,7 @@
   },
   {
     "id": 6,
+    "collection": "jiujiu",
     "code": "NO.06",
     "rarity": "SR",
     "name": "今日值班店長酒酒",
@@ -67,6 +73,7 @@
   },
   {
     "id": 7,
+    "collection": "jiujiu",
     "code": "NO.07",
     "rarity": "SR",
     "name": "無牛油麻辣守護貓",
@@ -78,6 +85,7 @@
   },
   {
     "id": 8,
+    "collection": "jiujiu",
     "code": "NO.08",
     "rarity": "SSR",
     "name": "隱藏版：老師傅的背影",
@@ -86,5 +94,77 @@
     "image": "images/placeholder-cat.jpg",
     "photoStyle": "master-sepia",
     "icon": "🍲"
+  },
+  {
+    "id": 101,
+    "collection": "food",
+    "code": "食.01",
+    "rarity": "N",
+    "name": "原型蔬菜小菜盤",
+    "tag": "零廉價火鍋料",
+    "quote": "沒有多餘的加工火鍋料，每一口都是原型食材的清甜。",
+    "image": "images/placeholder-food.jpg",
+    "photoStyle": "herbal-fresh",
+    "icon": "🥬"
+  },
+  {
+    "id": 102,
+    "collection": "food",
+    "code": "食.02",
+    "rarity": "N",
+    "name": "深夜吧台獨享鍋",
+    "tag": "十二席專屬角落",
+    "quote": "下班不用揪人，坐上吧台一個人也能好好喝碗熱湯。",
+    "image": "images/placeholder-food.jpg",
+    "photoStyle": "amber-bar",
+    "icon": "🥢"
+  },
+  {
+    "id": 103,
+    "collection": "food",
+    "code": "食.03",
+    "rarity": "R",
+    "name": "溫潤養生藥膳鍋",
+    "tag": "每日限量 20 鍋",
+    "quote": "慢火細熬的溫和藥香，喝完身子暖了、心也跟著靜了。",
+    "image": "images/placeholder-food.jpg",
+    "photoStyle": "warm-sleepy",
+    "icon": "🌿"
+  },
+  {
+    "id": 104,
+    "collection": "food",
+    "code": "食.04",
+    "rarity": "R",
+    "name": "草原大漢蒙古鍋",
+    "tag": "濃香不膩口",
+    "quote": "香氣厚實卻溫順不嗆，肉片涮兩下不用沾醬就很夠味。",
+    "image": "images/placeholder-food.jpg",
+    "photoStyle": "copper-patrol",
+    "icon": "🫕"
+  },
+  {
+    "id": 105,
+    "collection": "food",
+    "code": "食.05",
+    "rarity": "SR",
+    "name": "無牛油天香麻辣鍋",
+    "tag": "不吃牛也能喝",
+    "quote": "香麻帶勁卻不燥熱，堅持不用牛油，不吃牛也能安心吃爆。",
+    "image": "images/placeholder-food.jpg",
+    "photoStyle": "spicy-crimson",
+    "icon": "🌶️"
+  },
+  {
+    "id": 106,
+    "collection": "food",
+    "code": "食.06",
+    "rarity": "SSR",
+    "name": "限量 20 鍋的頭湯",
+    "tag": "今日開鍋第一碗",
+    "quote": "每日開鍋第一批精華，深夜遇見這碗頭湯算你特別有緣。",
+    "image": "images/placeholder-food.jpg",
+    "photoStyle": "master-sepia",
+    "icon": "✨"
   }
 ]

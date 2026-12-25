@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F4EFE6" />
-  <meta name="description" content="川魚堂｜等鍋滾的 3 分鐘 — 熬一鍋湯要很久，等鍋滾只需要一場小挑戰。答題抽今晚值班店貓酒酒郵票收藏卡，蓋上專屬深夜郵戳！" />
+  <meta name="description" content="川魚堂｜等鍋滾的 3 分鐘 — 熬一鍋湯要很久，等鍋滾只需要一場小挑戰。答題抽今晚的酒酒與深夜美食郵票收藏卡，蓋上專屬深夜郵戳！" />
   <title>川魚堂｜等鍋滾的 3 分鐘</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4EFE6'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23B9382A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B9382A' font-size='32' font-weight='900' font-family='serif'%3E%E5%B7%9D%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,16 +24,19 @@
       --ink-body: #3c3026;
       --ink-muted: #766758;
 
+      /* Jiujiu Collection Palette (Herbal Sage) */
       --sage: #3f5d4a;
       --sage-deep: #2b4234;
       --sage-soft: rgba(63, 93, 74, 0.11);
 
+      /* Food Collection Palette (Roasted Copper) */
+      --copper: #8c4a1f;
+      --copper-light: #b86c28;
+      --copper-soft: rgba(140, 74, 31, 0.1);
+
       --amber: #b86c28;
       --gold: #c69a45;
-      --gold-soft: rgba(198, 154, 69, 0.16);
-
       --vermilion: #b9382a;
-      --vermilion-soft: rgba(185, 56, 42, 0.1);
 
       --border-subtle: rgba(36, 28, 22, 0.13);
       --border-warm: rgba(36, 28, 22, 0.24);
@@ -54,7 +57,6 @@
       --font-sans: "Noto Sans TC", "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", sans-serif;
       --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
       --shadow-shell: 0 24px 64px rgba(54, 38, 22, 0.18);
-      --shadow-card: 0 14px 34px rgba(54, 38, 22, 0.12);
     }
 
     *, *::before, *::after {
@@ -99,7 +101,6 @@
       flex-direction: column;
     }
 
-    /* Warm handmade cotton paper grain */
     .app-shell::before {
       content: "";
       position: fixed;
@@ -114,19 +115,14 @@
     }
 
     @media (min-width: 480px) {
-      body {
-        padding: 20px 16px;
-        align-items: center;
-      }
+      body { padding: 20px 16px; align-items: center; }
       .app-shell {
         min-height: min(860px, calc(100dvh - 40px));
         border-radius: 30px;
         border: 1px solid rgba(36, 28, 22, 0.14);
         box-shadow: var(--shadow-shell);
       }
-      .app-shell::before {
-        border-radius: 30px;
-      }
+      .app-shell::before { border-radius: 30px; }
     }
 
     /* =========================================
@@ -199,7 +195,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
       user-select: none;
     }
 
@@ -210,30 +206,21 @@
       color: #faf5ec;
       box-shadow: 0 8px 20px rgba(36, 28, 22, 0.2);
     }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: #362a21;
-    }
+    .btn-primary:hover:not(:disabled) { background-color: #362a21; }
 
     .btn-secondary {
       background-color: var(--bg-paper);
       color: var(--sage-deep);
       border: 1.5px solid var(--sage);
     }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: rgba(63, 93, 74, 0.08);
-    }
+    .btn-secondary:hover:not(:disabled) { background-color: rgba(63, 93, 74, 0.08); }
 
     .btn-ghost {
       background-color: rgba(36, 28, 22, 0.04);
       color: var(--ink-body);
       border: 1px solid var(--border-warm);
     }
-
-    .btn-ghost:hover:not(:disabled) {
-      background-color: rgba(36, 28, 22, 0.08);
-    }
+    .btn-ghost:hover:not(:disabled) { background-color: rgba(36, 28, 22, 0.08); }
 
     .btn-compact {
       min-height: 46px;
@@ -258,7 +245,7 @@
       letter-spacing: 0.1em;
     }
 
-    /* Subtle film mood tints per card */
+    /* Subtle film mood tints */
     .mood-warm-sleepy { filter: contrast(1.02) saturate(0.96) sepia(0.12); }
     .mood-amber-bar { filter: contrast(1.05) saturate(1.06) sepia(0.16); }
     .mood-copper-patrol { filter: contrast(1.06) saturate(1.04) sepia(0.1); }
@@ -269,12 +256,9 @@
     .mood-master-sepia { filter: contrast(1.06) sepia(0.32) brightness(0.97); }
 
     /* =========================================
-       4. Screen 1: Home (漢方處方箋首頁)
+       4. Screen 1: Home (漢方處方箋 × 雙圖鑑入口)
        ========================================= */
-    .home-layout {
-      justify-content: space-between;
-      gap: 16px;
-    }
+    .home-layout { justify-content: space-between; gap: 15px; }
 
     .b-topbar {
       display: flex;
@@ -294,22 +278,50 @@
       align-items: center;
       text-align: center;
       margin: auto 0;
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
-    /* Postage-Stamp Print Frame on Home */
+    /* Stacked Dual Postage-Stamp Hero Visual (Cat + Food peek) */
     .hero-stamp-wrap {
       position: relative;
-      width: 184px;
+      width: 214px;
+      height: 186px;
       margin: 4px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-stamp-back {
+      position: absolute;
+      right: 4px;
+      top: 10px;
+      width: 126px;
+      padding: 6px 6px 8px;
+      background: #fffdf8;
+      border: 2px dotted #c6b59d;
+      box-shadow: 0 10px 22px rgba(58, 42, 24, 0.12);
+      transform: rotate(7deg);
+    }
+
+    .hero-stamp-back img {
+      width: 100%;
+      aspect-ratio: 1 / 0.92;
+      object-fit: cover;
+      object-position: 50% 4%;
+      display: block;
     }
 
     .hero-stamp-card {
-      padding: 10px 10px 12px;
+      position: relative;
+      left: -24px;
+      width: 152px;
+      padding: 8px 8px 10px;
       background: #fffdf8;
       border: 2px dotted #bfb19c;
-      box-shadow: 0 12px 28px rgba(58, 42, 24, 0.14);
-      transform: rotate(-1.6deg);
+      box-shadow: 0 14px 28px rgba(58, 42, 24, 0.16);
+      transform: rotate(-3deg);
+      z-index: 2;
     }
 
     .hero-stamp-card img {
@@ -321,26 +333,27 @@
     }
 
     .hero-stamp-cap {
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-serif);
-      font-size: 11px;
+      font-size: 10px;
       color: var(--ink-muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .hero-mini-postmark {
       position: absolute;
-      right: -16px;
-      bottom: -10px;
+      right: -2px;
+      bottom: 4px;
+      z-index: 3;
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      border: 1.6px solid rgba(185, 56, 42, 0.72);
-      background: rgba(250, 246, 238, 0.86);
-      color: rgba(185, 56, 42, 0.88);
+      border: 1.6px solid rgba(185, 56, 42, 0.76);
+      background: rgba(250, 246, 238, 0.9);
+      color: rgba(185, 56, 42, 0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -354,17 +367,17 @@
     }
 
     .home-title {
-      margin: 0 0 8px;
+      margin: 0 0 7px;
       font-family: var(--font-serif);
       font-size: 25px;
       font-weight: 900;
       letter-spacing: 0.08em;
-      line-height: 1.32;
+      line-height: 1.3;
       color: var(--ink);
     }
 
     .home-subtitle {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 14px;
       color: var(--ink-muted);
       max-width: 340px;
@@ -372,14 +385,14 @@
       text-wrap: balance;
     }
 
-    /* Apothecary Stamp Card */
+    /* Dual-Collection Stamp Card on Home */
     .rx-stamp-card {
       width: 100%;
       background-color: var(--bg-paper);
       border: 1px solid #d6cab6;
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
       box-shadow: 0 6px 18px rgba(58, 42, 24, 0.06);
     }
 
@@ -411,33 +424,58 @@
       font-weight: 900;
     }
 
-    .stamp-slots {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
+    .dual-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
 
-    .stamp-slot {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px dashed rgba(36, 28, 22, 0.24);
+    .dual-summary-btn {
+      padding: 10px 10px;
+      border-radius: 9px;
       background: #f5efe4;
-      display: inline-flex;
+      border: 1px solid #ddd1be;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 11.5px;
-      color: rgba(118, 103, 88, 0.62);
-      transition: all 0.25s ease;
+      gap: 3px;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .stamp-slot.is-stamped {
-      border: 1.5px solid var(--vermilion);
-      background: rgba(185, 56, 42, 0.09);
-      color: var(--vermilion);
-      font-size: 14px;
+    .dual-summary-btn:hover { transform: translateY(-1px); }
+
+    .dual-summary-btn.is-jiujiu {
+      border-color: rgba(63, 93, 74, 0.34);
+      background: rgba(63, 93, 74, 0.06);
+    }
+
+    .dual-summary-btn.is-food {
+      border-color: rgba(140, 74, 31, 0.34);
+      background: rgba(140, 74, 31, 0.06);
+    }
+
+    .ds-title {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .dual-summary-btn.is-jiujiu .ds-title { color: var(--sage-deep); }
+    .dual-summary-btn.is-food .ds-title { color: var(--copper); }
+
+    .ds-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rx-visit-note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: center;
     }
 
     .home-actions {
@@ -456,7 +494,7 @@
     }
 
     /* =========================================
-       5. Screen 2: Quiz (漢方問答箋)
+       5. Screen 2: Quiz (漢方問答箋・悠閒不限時)
        ========================================= */
     .quiz-layout { gap: 15px; }
 
@@ -478,7 +516,6 @@
       color: var(--ink-muted);
       padding: 4px 8px 4px 0;
     }
-
     .back-btn:hover { color: var(--ink); }
 
     .quiz-meta {
@@ -498,17 +535,12 @@
       color: var(--sage-deep);
     }
 
-    .quiz-timer-text {
-      min-width: 50px;
-      text-align: right;
+    .quiz-calm-text {
       font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--sage-deep);
-      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
     }
-
-    .quiz-timer-text.is-urgent { color: var(--vermilion); }
 
     .timer-track {
       width: 100%;
@@ -523,11 +555,7 @@
       width: 100%;
       background: linear-gradient(90deg, var(--sage-deep), #598268);
       transform-origin: left center;
-      transition: background 0.25s ease;
-    }
-
-    .timer-fill.is-urgent {
-      background: linear-gradient(90deg, #9b2a1e, var(--vermilion));
+      transition: transform 0.35s ease;
     }
 
     .question-card {
@@ -555,11 +583,7 @@
       color: var(--ink);
     }
 
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
 
     .option-btn {
       width: 100%;
@@ -579,11 +603,7 @@
       transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--sage);
-      background: #fffdf8;
-    }
-
+    .option-btn:hover:not(:disabled) { border-color: var(--sage); background: #fffdf8; }
     .option-btn:active:not(:disabled) { transform: scale(0.985); }
     .option-btn:disabled { cursor: default; }
 
@@ -606,19 +626,9 @@
     .option-label { flex: 1; }
     .option-status-icon { flex-shrink: 0; font-size: 16px; font-weight: 900; }
 
-    .option-btn.is-correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: #1f3c2a;
-      font-weight: 700;
-    }
+    .option-btn.is-correct { background: var(--success-bg); border-color: var(--success-border); color: #1f3c2a; font-weight: 700; }
     .option-btn.is-correct .option-index { background: var(--success); border-color: var(--success); color: #fff; }
-
-    .option-btn.is-wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: #7c2218;
-    }
+    .option-btn.is-wrong { background: var(--danger-bg); border-color: var(--danger-border); color: #7c2218; }
     .option-btn.is-wrong .option-index { background: var(--danger); border-color: var(--danger); color: #fff; }
     .option-btn.is-dimmed { opacity: 0.45; }
 
@@ -659,15 +669,8 @@
 
     .verdict-stamp.is-correct { color: var(--success); background: rgba(56, 107, 74, 0.08); }
     .verdict-stamp.is-wrong { color: var(--vermilion); background: rgba(185, 56, 42, 0.08); }
-
     .feedback-auto-hint { font-size: 12px; color: var(--ink-muted); }
-
-    .feedback-trivia {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--ink-body);
-    }
+    .feedback-trivia { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-body); }
 
     /* =========================================
        6. Reveal Overlay (蓋章揭曉過場)
@@ -687,10 +690,7 @@
       padding: 24px;
     }
 
-    .reveal-overlay.is-open {
-      display: flex;
-      animation: screenIn 0.2s ease forwards;
-    }
+    .reveal-overlay.is-open { display: flex; animation: screenIn 0.2s ease forwards; }
 
     .reveal-postmark-circle {
       width: 96px;
@@ -708,21 +708,12 @@
       animation: sealPulse 0.72s ease-in-out infinite;
     }
 
-    .reveal-title {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      color: var(--ink);
-    }
-
-    .reveal-sub {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
+    .reveal-title { font-family: var(--font-serif); font-size: 20px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink); }
+    .reveal-sub { font-size: 13px; color: var(--ink-muted); }
 
     /* =========================================
-       7. Screen 3: 9:16 Card B2 (郵票郵戳) + Style A Bottom (票根)
+       7. Screen 3: 9:16 Card B2 + Style A Bottom
+          (Dual Collection Theme: Sage for Jiujiu, Copper for Food)
        ========================================= */
     .result-layout {
       align-items: center;
@@ -755,16 +746,9 @@
       animation: cardEnter 0.52s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
     }
 
-    /* Rarity paper finishes */
-    .story-card.rarity-N {
-      background: linear-gradient(180deg, #faf6ee 0%, #f2ebe0 100%);
-      border-color: #cfc2ad;
-    }
-
-    .story-card.rarity-R {
-      background: linear-gradient(180deg, #fbf7f0 0%, #efe7d8 100%);
-      border-color: #7c9784;
-    }
+    .story-card.rarity-N { background: linear-gradient(180deg, #faf6ee 0%, #f2ebe0 100%); border-color: #cfc2ad; }
+    .story-card.rarity-R { background: linear-gradient(180deg, #fbf7f0 0%, #efe7d8 100%); border-color: #7c9784; }
+    .story-card.collection-food.rarity-R { border-color: #b4845a; }
 
     .story-card.rarity-SR {
       background:
@@ -783,7 +767,6 @@
       box-shadow: 0 22px 52px rgba(105, 72, 22, 0.28), 0 0 24px rgba(212, 162, 66, 0.24);
     }
 
-    /* Subtle gold foil sweep on SR / SSR */
     .story-card.rarity-SR::after,
     .story-card.rarity-SSR::after {
       content: "";
@@ -798,14 +781,7 @@
       z-index: 5;
     }
 
-    .gold-flecks {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0;
-    }
-
+    .gold-flecks { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; }
     .story-card.rarity-SR .gold-flecks { opacity: 0.45; }
     .story-card.rarity-SSR .gold-flecks { opacity: 0.95; }
 
@@ -819,7 +795,7 @@
       background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 252, 240, 0.34), transparent 56%);
     }
 
-    /* Inner Matchbox / Vintage Frame */
+    /* Inner frame: Herbal Sage for Jiujiu, Roasted Copper for Food */
     .b2-inner-frame {
       position: relative;
       z-index: 3;
@@ -832,10 +808,10 @@
       justify-content: space-between;
     }
 
+    .story-card.collection-food .b2-inner-frame { border-color: var(--copper); }
     .story-card.rarity-SR .b2-inner-frame { border-color: #9e7428; }
     .story-card.rarity-SSR .b2-inner-frame { border-color: #9b6b1c; }
 
-    /* Top Banner */
     .b2-top {
       display: flex;
       align-items: center;
@@ -845,26 +821,22 @@
       border-bottom: 1.5px solid var(--sage-deep);
     }
 
+    .story-card.collection-food .b2-top { border-bottom-color: var(--copper); }
     .story-card.rarity-SR .b2-top,
-    .story-card.rarity-SSR .b2-top {
-      border-bottom-color: rgba(155, 107, 28, 0.6);
-    }
+    .story-card.rarity-SSR .b2-top { border-bottom-color: rgba(155, 107, 28, 0.6); }
 
     .b2-brand {
       font-family: var(--font-serif);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 900;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--sage-deep);
     }
 
+    .story-card.collection-food .b2-brand { color: var(--copper); }
     .story-card.rarity-SSR .b2-brand { color: #7a5110; }
 
-    .b2-badges {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .b2-badges { display: flex; align-items: center; gap: 5px; }
 
     .new-stamp {
       padding: 2px 6px;
@@ -887,10 +859,11 @@
 
     .rarity-tag-N { background: #e8dfd0; color: #544639; border: 1px solid #bfb19c; }
     .rarity-tag-R { background: var(--sage-deep); color: #f6f0e4; }
+    .story-card.collection-food .rarity-tag-R,
+    .col-card.collection-food .rarity-tag-R { background: var(--copper); color: #fff8f0; }
     .rarity-tag-SR { background: var(--vermilion); color: #fff8f0; }
     .rarity-tag-SSR { background: linear-gradient(135deg, #c9973b, #95651a); color: #fffaf0; }
 
-    /* Postage Stamp Photo Frame + Live Dynamic Circular Postmark */
     .b2-stamp-stage {
       position: relative;
       width: 90%;
@@ -913,7 +886,7 @@
       display: block;
     }
 
-    /* Live Timestamp Postmark (郵戳) */
+    /* Live Timestamp Circular Postmark */
     .postmark-seal {
       position: absolute;
       right: -14px;
@@ -936,31 +909,26 @@
       backdrop-filter: blur(1px);
     }
 
-    .pm-shop {
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
+    .story-card.collection-food .postmark-seal {
+      border-color: rgba(140, 74, 31, 0.82);
+      color: rgba(140, 74, 31, 0.95);
+      box-shadow: inset 0 0 0 3px rgba(250, 246, 238, 0.72), inset 0 0 0 4.2px rgba(140, 74, 31, 0.46);
     }
 
+    .pm-shop { font-size: 8.5px; font-weight: 900; letter-spacing: 0.1em; }
     .pm-date {
       font-family: var(--font-sans);
       font-size: 9.5px;
       font-weight: 900;
       letter-spacing: 0.04em;
-      border-top: 1px solid rgba(185, 56, 42, 0.42);
-      border-bottom: 1px solid rgba(185, 56, 42, 0.42);
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
       padding: 1px 4px;
       margin: 2px 0;
+      opacity: 0.9;
     }
+    .pm-time { font-family: var(--font-sans); font-size: 10.5px; font-weight: 900; font-variant-numeric: tabular-nums; }
 
-    .pm-time {
-      font-family: var(--font-sans);
-      font-size: 10.5px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Editorial Character Title & Quote */
     .b2-editorial {
       text-align: center;
       display: flex;
@@ -969,12 +937,7 @@
       padding: 4px 2px 0;
     }
 
-    .b2-subtag {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--amber);
-      letter-spacing: 0.12em;
-    }
+    .b2-subtag { font-size: 10.5px; font-weight: 700; color: var(--amber); letter-spacing: 0.12em; }
 
     .story-char-name {
       margin: 0;
@@ -993,6 +956,11 @@
       border: 1px solid rgba(63, 93, 74, 0.16);
     }
 
+    .story-card.collection-food .story-quote-box {
+      background: rgba(140, 74, 31, 0.07);
+      border-color: rgba(140, 74, 31, 0.18);
+    }
+
     .story-card.rarity-SSR .story-quote-box {
       background: rgba(198, 154, 69, 0.11);
       border-color: rgba(198, 154, 69, 0.28);
@@ -1008,7 +976,7 @@
       text-wrap: balance;
     }
 
-    /* Style A-Inspired Perforated Ticket Stub Bottom! */
+    /* Style A Perforated Ticket Stub Bottom */
     .ticket-divider {
       position: relative;
       margin: 4px -25px;
@@ -1039,9 +1007,8 @@
       border-top: 1.5px dashed rgba(63, 93, 74, 0.42);
     }
 
-    .story-card.rarity-SSR .ticket-dash {
-      border-top-color: rgba(165, 118, 34, 0.52);
-    }
+    .story-card.collection-food .ticket-dash { border-top-color: rgba(140, 74, 31, 0.42); }
+    .story-card.rarity-SSR .ticket-dash { border-top-color: rgba(165, 118, 34, 0.52); }
 
     .story-stub {
       display: flex;
@@ -1065,9 +1032,8 @@
       letter-spacing: 0.04em;
     }
 
-    .story-card.rarity-SSR .story-record-pill {
-      background: linear-gradient(135deg, #9d6f20, #784f0f);
-    }
+    .story-card.collection-food .story-record-pill { background-color: var(--copper); }
+    .story-card.rarity-SSR .story-record-pill { background: linear-gradient(135deg, #9d6f20, #784f0f); }
 
     .story-store-info {
       font-size: 10px;
@@ -1099,9 +1065,9 @@
     }
 
     /* =========================================
-       8. Screen 4: Collection (酒酒郵票冊)
+       8. Screen 4: Dual Collection (酒酒值班冊 ＋ 深夜美食帖)
        ========================================= */
-    .collection-layout { gap: 15px; }
+    .collection-layout { gap: 14px; }
 
     .collection-header {
       display: flex;
@@ -1120,9 +1086,43 @@
       letter-spacing: 0.06em;
     }
 
-    .collection-subtitle {
-      font-size: 12px;
+    .collection-subtitle { font-size: 12px; color: var(--ink-muted); }
+
+    /* Dual-Tab Segmented Switcher */
+    .col-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #e6dccb;
+      border: 1px solid rgba(36, 28, 22, 0.12);
+    }
+
+    .col-tab-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .col-tab-btn.is-active.tab-jiujiu {
+      background: var(--sage-deep);
+      color: #faf5ec;
+      box-shadow: 0 4px 12px rgba(43, 66, 52, 0.25);
+    }
+
+    .col-tab-btn.is-active.tab-food {
+      background: var(--copper);
+      color: #fff8f0;
+      box-shadow: 0 4px 12px rgba(140, 74, 31, 0.25);
     }
 
     .collection-grid {
@@ -1146,10 +1146,8 @@
     }
 
     .col-card.is-unlocked { cursor: pointer; }
-    .col-card.is-unlocked:hover {
-      border-color: var(--sage);
-      transform: translateY(-2px);
-    }
+    .col-card.is-unlocked:hover { border-color: var(--sage); transform: translateY(-2px); }
+    .col-card.collection-food.is-unlocked:hover { border-color: var(--copper); }
     .col-card.is-unlocked.rarity-SR { border-color: #c69a45; }
     .col-card.is-unlocked.rarity-SSR {
       border-color: #bf8b2c;
@@ -1209,10 +1207,7 @@
       font-weight: 700;
     }
 
-    .col-thumb-badges .rarity-tag {
-      padding: 1px 6px;
-      font-size: 9.5px;
-    }
+    .col-thumb-badges .rarity-tag { padding: 1px 6px; font-size: 9.5px; }
 
     .col-name {
       margin: 2px 0 0;
@@ -1224,10 +1219,7 @@
       line-height: 1.32;
     }
 
-    .col-card.is-locked .col-name {
-      color: var(--ink-muted);
-      letter-spacing: 0.16em;
-    }
+    .col-card.is-locked .col-name { color: var(--ink-muted); letter-spacing: 0.16em; }
 
     .col-quote {
       margin: 0;
@@ -1249,6 +1241,8 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .col-card.collection-food .col-stamp-time { color: var(--copper); }
+
     .collection-footer {
       margin-top: auto;
       padding-top: 12px;
@@ -1265,7 +1259,6 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-
     .reset-link-btn:hover { color: var(--vermilion); }
 
     /* =========================================
@@ -1292,7 +1285,6 @@
       transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 70;
     }
-
     .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
     .modal-backdrop {
@@ -1306,11 +1298,7 @@
       padding: 18px;
       z-index: 60;
     }
-
-    .modal-backdrop.is-open {
-      display: flex;
-      animation: screenIn 0.2s ease forwards;
-    }
+    .modal-backdrop.is-open { display: flex; animation: screenIn 0.2s ease forwards; }
 
     .modal-dialog {
       width: 100%;
@@ -1326,31 +1314,10 @@
       text-align: center;
     }
 
-    .modal-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .modal-desc {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      line-height: 1.6;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .btn-danger {
-      background-color: var(--vermilion);
-      color: #fff8f2;
-    }
+    .modal-title { margin: 0; font-family: var(--font-serif); font-size: 18px; font-weight: 900; }
+    .modal-desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .btn-danger { background-color: var(--vermilion); color: #fff8f2; }
 
     .card-modal-wrap {
       width: 100%;
@@ -1360,21 +1327,15 @@
       align-items: center;
       gap: 10px;
     }
-
-    .card-modal-actions {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .card-modal-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .modal-backdrop .ticket-divider::before,
-    .modal-backdrop .ticket-divider::after {
-      background-color: #6b6156;
-    }
+    .modal-backdrop .ticket-divider::after { background-color: #6b6156; }
 
     @media (max-height: 700px) {
-      .hero-stamp-wrap { width: 152px; margin-bottom: 12px; }
+      .hero-stamp-wrap { width: 186px; height: 158px; margin-bottom: 12px; }
+      .hero-stamp-card { width: 130px; }
+      .hero-stamp-back { width: 108px; }
       .home-title { font-size: 22px; }
       .story-card-stage { max-width: 306px; }
       .story-char-name { font-size: 18px; }
@@ -1385,7 +1346,7 @@
 <body>
   <main class="app-shell" id="app-shell">
     <!-- =========================================
-         SCREEN 1: HOME (溫潤宣紙・漢方處方箋首頁)
+         SCREEN 1: HOME (溫潤宣紙 × 雙圖鑑入口)
          ========================================= -->
     <section id="screen-home" class="screen home-layout is-active" aria-label="歡迎畫面">
       <header class="b-topbar">
@@ -1395,11 +1356,14 @@
 
       <div class="home-hero">
         <div class="hero-stamp-wrap" aria-hidden="true">
+          <div class="hero-stamp-back">
+            <img src="images/placeholder-food.jpg" alt="川魚堂深夜美食" class="mood-warm-sleepy" />
+          </div>
           <div class="hero-stamp-card">
             <img src="images/placeholder-cat.jpg" alt="川魚堂店貓酒酒" class="mood-amber-bar" />
             <div class="hero-stamp-cap">
-              <span>Rx. 深夜值班</span>
-              <span>拾柒時—壹時</span>
+              <span>Rx. 深夜集郵</span>
+              <span>酒酒 × 美食</span>
             </div>
           </div>
           <div class="hero-mini-postmark">
@@ -1416,18 +1380,28 @@
           <div class="rx-stamp-head">
             <span class="rx-label">深夜報到集章卡</span>
             <span class="progress-text" id="home-progress-text">
-              已來訪 <strong>0</strong> 次｜圖鑑收集 <strong>0/8</strong> 張
+              已來訪 <strong>0</strong> 次｜總收集 <strong>0/14</strong> 張
             </span>
           </div>
-          <div class="stamp-slots" id="home-stamp-slots" aria-hidden="true"></div>
+          <div class="dual-summary-grid">
+            <button type="button" class="dual-summary-btn is-jiujiu" id="btn-home-jiujiu">
+              <span class="ds-title">🐾 酒酒值班冊</span>
+              <span class="ds-count" id="home-jiujiu-count">0 / 8 張</span>
+            </button>
+            <button type="button" class="dual-summary-btn is-food" id="btn-home-food">
+              <span class="ds-title">🍲 深夜美食帖</span>
+              <span class="ds-count" id="home-food-count">0 / 6 張</span>
+            </button>
+          </div>
+          <div class="rx-visit-note">來訪次數每營業日（凌晨 04:00 換日）計 1 次・當晚可無限抽卡</div>
         </div>
 
         <div class="home-actions">
           <button type="button" class="btn btn-primary" id="btn-start-quiz">
-            開始挑戰（抽今晚的酒酒）
+            開始挑戰（抽今晚郵票小卡）
           </button>
           <button type="button" class="btn btn-secondary" id="btn-open-collection">
-            查看酒酒圖鑑
+            翻開雙圖鑑郵票冊
           </button>
         </div>
       </div>
@@ -1447,12 +1421,12 @@
         </button>
         <div class="quiz-meta">
           <span class="quiz-step-badge" id="quiz-step-badge">問答 1/3</span>
-          <span class="quiz-timer-text" id="quiz-timer-text">慢慢想・不限時</span>
+          <span class="quiz-calm-text">慢慢想・不限時</span>
         </div>
       </div>
 
       <div class="timer-track" role="progressbar" aria-label="答題進度" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="timer-progressbar">
-        <div class="timer-fill" id="timer-fill" style="transition: transform 0.35s ease;"></div>
+        <div class="timer-fill" id="timer-fill"></div>
       </div>
 
       <article class="question-card">
@@ -1465,7 +1439,7 @@
       <div class="feedback-panel" id="feedback-panel" aria-live="polite">
         <div class="feedback-top">
           <span class="verdict-stamp" id="feedback-verdict-label">正解・內行</span>
-          <span class="feedback-auto-hint" id="feedback-auto-hint">川魚堂冷知識</span>
+          <span class="feedback-auto-hint" id="feedback-auto-hint">看完按下方繼續</span>
         </div>
         <p class="feedback-trivia" id="feedback-trivia"></p>
         <div>
@@ -1477,9 +1451,9 @@
     </section>
 
     <!-- =========================================
-         SCREEN 3: RESULT (9:16 B2 郵票郵戳卡 + A 底部票根)
+         SCREEN 3: RESULT (9:16 雙圖鑑郵票郵戳卡 + A 底部票根)
          ========================================= -->
-    <section id="screen-result" class="screen result-layout" aria-label="今晚戰績與酒酒郵票小卡">
+    <section id="screen-result" class="screen result-layout" aria-label="今晚戰績與郵票收藏卡">
       <div class="story-card-stage">
         <div class="story-card" id="result-story-card">
           <svg class="gold-flecks" viewBox="0 0 300 533" fill="none" preserveAspectRatio="none" aria-hidden="true">
@@ -1494,7 +1468,7 @@
 
           <div class="b2-inner-frame">
             <div class="b2-top">
-              <span class="b2-brand" id="result-card-code">川魚堂・NO.01</span>
+              <span class="b2-brand" id="result-card-code">川魚堂・酒酒 NO.01</span>
               <div class="b2-badges">
                 <span class="new-stamp" id="result-new-stamp" hidden>NEW!</span>
                 <span class="rarity-tag" id="result-rarity-tag">日常 N</span>
@@ -1503,10 +1477,10 @@
 
             <div class="b2-stamp-stage">
               <div class="b2-stamp-frame">
-                <img id="result-card-img" src="images/placeholder-cat.jpg" alt="酒酒值班小卡" />
+                <img id="result-card-img" src="images/placeholder-cat.jpg" alt="川魚堂郵票收藏卡" />
               </div>
               <div class="postmark-seal" aria-label="獲得時間郵戳">
-                <span class="pm-shop">川魚堂</span>
+                <span class="pm-shop" id="result-pm-shop">川魚堂</span>
                 <span class="pm-date" id="result-pm-date">12/25</span>
                 <span class="pm-time" id="result-pm-time">00:00</span>
               </div>
@@ -1546,7 +1520,7 @@
             儲存 9:16 圖片
           </button>
           <button type="button" class="btn btn-secondary btn-compact" id="btn-result-collection">
-            查看圖鑑
+            查看雙圖鑑
           </button>
         </div>
         <button type="button" class="btn btn-ghost btn-compact" id="btn-play-again">
@@ -1556,16 +1530,25 @@
     </section>
 
     <!-- =========================================
-         SCREEN 4: COLLECTION (酒酒郵票冊圖鑑)
+         SCREEN 4: DUAL COLLECTION (酒酒值班冊 ＋ 深夜美食帖)
          ========================================= -->
-    <section id="screen-collection" class="screen collection-layout" aria-label="酒酒值班圖鑑">
+    <section id="screen-collection" class="screen collection-layout" aria-label="雙圖鑑郵票冊">
       <div class="collection-header">
         <div>
-          <h2 class="collection-title">酒酒值班郵票冊</h2>
-          <span class="collection-subtitle" id="collection-summary">已收集 0/8 張｜已來訪 0 次</span>
+          <h2 class="collection-title">川魚堂雙圖鑑郵票冊</h2>
+          <span class="collection-subtitle" id="collection-summary">總收集 0/14 張｜已來訪 0 次</span>
         </div>
         <button type="button" class="back-btn" id="btn-collection-home">
           ← 回首頁
+        </button>
+      </div>
+
+      <div class="col-tabs" role="tablist" aria-label="切換酒酒或美食圖鑑">
+        <button type="button" class="col-tab-btn tab-jiujiu is-active" id="col-tab-jiujiu" role="tab" aria-selected="true">
+          🐾 酒酒值班冊 <span id="tab-jiujiu-stat">(0/8)</span>
+        </button>
+        <button type="button" class="col-tab-btn tab-food" id="col-tab-food" role="tab" aria-selected="false">
+          🍲 深夜美食帖 <span id="tab-food-stat">(0/6)</span>
         </button>
       </div>
 
@@ -1573,7 +1556,7 @@
 
       <div class="collection-footer">
         <button type="button" class="btn btn-primary btn-compact" id="btn-collection-play">
-          再抽一張今晚的酒酒
+          再抽一張今晚郵票
         </button>
         <button type="button" class="reset-link-btn" id="btn-open-reset">
           重置本地紀錄
@@ -1590,7 +1573,7 @@
       <span style="font-size:10px;" id="reveal-live-time">00:00</span>
     </div>
     <div class="reveal-title">鍋滾了！正在蓋上今晚郵戳</div>
-    <div class="reveal-sub">為你記錄這一刻的深夜報到…</div>
+    <div class="reveal-sub">隨機抽選「酒酒值班冊」或「深夜美食帖」…</div>
   </div>
 
   <!-- Toast -->
@@ -1600,7 +1583,7 @@
   <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
     <div class="modal-dialog">
       <h3 class="modal-title" id="reset-modal-title">要重置本地紀錄嗎？</h3>
-      <p class="modal-desc">這會清除你的來訪次數、已收集的酒酒圖鑑與獲得郵戳時間，方便重新測試。</p>
+      <p class="modal-desc">這會清除你的來訪次數、酒酒與美食雙圖鑑收集進度及所有郵戳時間，方便重新測試。</p>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost btn-compact" id="btn-cancel-reset">取消</button>
         <button type="button" class="btn btn-danger btn-compact" id="btn-confirm-reset">確認重置</button>
@@ -1624,17 +1607,17 @@
           <div class="card-glare" aria-hidden="true"></div>
           <div class="b2-inner-frame">
             <div class="b2-top">
-              <span class="b2-brand" id="detail-card-code">川魚堂・NO.01</span>
+              <span class="b2-brand" id="detail-card-code">川魚堂・酒酒 NO.01</span>
               <div class="b2-badges">
                 <span class="rarity-tag" id="detail-rarity-tag">日常 N</span>
               </div>
             </div>
             <div class="b2-stamp-stage">
               <div class="b2-stamp-frame">
-                <img id="detail-card-img" src="images/placeholder-cat.jpg" alt="已收錄酒酒小卡" />
+                <img id="detail-card-img" src="images/placeholder-cat.jpg" alt="已收錄郵票小卡" />
               </div>
               <div class="postmark-seal" aria-label="獲得時間郵戳">
-                <span class="pm-shop">川魚堂</span>
+                <span class="pm-shop" id="detail-pm-shop">川魚堂</span>
                 <span class="pm-date" id="detail-pm-date">12/25</span>
                 <span class="pm-time" id="detail-pm-time">00:00</span>
               </div>
@@ -1675,80 +1658,36 @@
       'use strict';
 
       /* =========================================
-         1. Built-in Fallback Data (offline file:// safety)
+         1. Built-in Fallback Data
          ========================================= */
       const FALLBACK_QUESTIONS = [
-        {
-          id: 'q1', category: '湯底冷知識',
-          question: '帶不吃牛的朋友點了『天香麻辣鍋』，結果他連喝三碗湯都沒事，最合理的真相是？',
-          options: ['他其實偷偷破戒了', '川魚堂麻辣堅持不用牛油，香麻全靠藥膳香料', '店員剛剛不小心端錯鍋了'],
-          answer: 1, explanation: '天香麻辣堅持不用牛油，香麻溫潤不燥熱，不吃牛的朋友也能安心喝湯吃爆！'
-        },
-        {
-          id: 'q2', category: '深夜搶鍋學',
-          question: '晚上 11 點衝進川魚堂想點招牌湯底，卻聽到店員說「賣完了」，最可能是因為？',
-          options: ['今天每款湯底的 20 鍋扣打被喝光了', '店貓酒酒趁人不注意偷喝完了', '老師傅今天提早去追劇了'],
-          answer: 0, explanation: '養生藥膳、大漢蒙古、天香麻辣三款自熬湯底，每天各限量 20 鍋，賣完就等明天囉！'
-        },
-        {
-          id: 'q3', category: '加班救命題',
-          question: '週四加班到晚上 11 點半，腦袋只剩「喝熱湯」三個字，現在衝川魚堂來得及嗎？',
-          options: ['早打烊了，乖乖吃超商微波', '衝！這裡開到凌晨 01:00', '來得及，但要先幫酒酒開罐罐'],
-          answer: 1, explanation: '川魚堂走深夜食堂路線，17:00 營業到凌晨 01:00（每週三公休，其他日子都等你來暖胃）。'
-        },
-        {
-          id: 'q4', category: '菜盤偵探社',
-          question: '仔細端詳川魚堂端上桌的菜盤，哪一樣東西你「最不可能」在裡面找到？',
-          options: ['五顏六色的廉價加工火鍋丸子', '滿滿的原型蔬菜與新鮮菇類', '老師傅細心挑選過的真食材'],
-          answer: 0, explanation: '900 多則評論裡客人最常稱讚的就是：湯底溫潤，而且菜盤沒有多餘的廉價火鍋料！'
-        },
-        {
-          id: 'q5', category: '酒酒召喚術',
-          question: '在川魚堂點完鍋，想召喚店貓『酒酒』親自坐檯陪吃，哪一招最有效？',
-          options: ['對著空氣誠心喊三聲罐罐', '佛系隨緣，本喵值班全看心情', '一次加點十盤肉自動解鎖'],
-          answer: 1, explanation: '酒酒是本店員工，但上班時間非常隨性，今晚有遇到牠巡桌算你運氣爆棚！'
-        },
-        {
-          id: 'q6', category: '獨食友善度',
-          question: '半夜突然不想社交，只想「一個人」靜靜喝碗熱湯，走進川魚堂會很尷尬嗎？',
-          options: ['超尷尬，全場會行注目禮', '完全不會！吧台座位就是為獨食靈魂留的', '不行，規定至少兩人才能開鍋'],
-          answer: 1, explanation: '店內含吧台約 12 個座位，一個人下班來獨享一鍋溫潤藥膳，完全自在不尷尬。'
-        },
-        {
-          id: 'q7', category: '防撲空指南',
-          question: '如果某天你興沖沖走到川魚堂門口，卻發現鐵門拉下來，今天最可能是星期幾？',
-          options: ['星期三（每週固定公休日）', '星期五（大家最想吃鍋的日子）', '星期日（週末收心夜）'],
-          answer: 0, explanation: '筆記起來！川魚堂每週三固定公休讓老師傅與酒酒充電，其餘每天 17:00–01:00 都有營業。'
-        },
-        {
-          id: 'q8', category: '靈魂湯頭辨識',
-          question: '川魚堂每日限量自熬的三款靈魂湯底中，以下哪一個「不是」店裡的招牌？',
-          options: ['養生藥膳鍋', '大漢蒙古鍋', '天香麻辣鍋', '珍珠奶茶起司鍋'],
-          answer: 3, explanation: '我們認真熬湯不走邪教路線！養生藥膳、大漢蒙古、天香麻辣三款皆為每日限量現熬。'
-        },
-        {
-          id: 'q9', category: '深夜導航題',
-          question: '搭捷運準備來川魚堂暖胃，出站時要鎖定哪個出口才不會在深夜裡迷路？',
-          options: ['秀朗橋站 2 號出口', '跟著香味閉著眼睛走', '台北 101 觀景台出口'],
-          answer: 0, explanation: '記好深夜座標：環狀線「秀朗橋站 2 號出口」，出站走過來就能喝到溫潤熱湯！'
-        },
-        {
-          id: 'q10', category: '等鍋滾儀式',
-          question: '鍋剛端上桌還沒滾，這關鍵的 3 分鐘裡，資深深夜饕客通常都在做什麼？',
-          options: ['盯著湯面施展意念加熱術', '玩一局《等鍋滾的 3 分鐘》抽張今晚的酒酒', '趁還沒滾直接把生菜吞下去'],
-          answer: 1, explanation: '熬一鍋好湯要很久，等鍋滾剛好抽一張今晚的值班酒酒，截圖發限動標記 @riverfishsugar！'
-        }
+        { id: 'q1', category: '湯底冷知識', question: '帶不吃牛的朋友點了『天香麻辣鍋』，結果他連喝三碗湯都沒事，最合理的真相是？', options: ['他其實偷偷破戒了', '川魚堂麻辣堅持不用牛油，香麻全靠藥膳香料', '店員剛剛不小心端錯鍋了'], answer: 1, explanation: '天香麻辣堅持不用牛油，香麻溫潤不燥熱，不吃牛的朋友也能安心喝湯吃爆！' },
+        { id: 'q2', category: '深夜搶鍋學', question: '晚上 11 點衝進川魚堂想點招牌湯底，卻聽到店員說「賣完了」，最可能是因為？', options: ['今天每款湯底的 20 鍋扣打被喝光了', '店貓酒酒趁人不注意偷喝完了', '老師傅今天提早去追劇了'], answer: 0, explanation: '養生藥膳、大漢蒙古、天香麻辣三款自熬湯底，每天各限量 20 鍋，賣完就等明天囉！' },
+        { id: 'q3', category: '加班救命題', question: '週四加班到晚上 11 點半，腦袋只剩「喝熱湯」三個字，現在衝川魚堂來得及嗎？', options: ['早打烊了，乖乖吃超商微波', '衝！這裡開到凌晨 01:00', '來得及，但要先幫酒酒開罐罐'], answer: 1, explanation: '川魚堂走深夜食堂路線，17:00 營業到凌晨 01:00（每週三公休，其他日子都等你來暖胃）。' },
+        { id: 'q4', category: '菜盤偵探社', question: '仔細端詳川魚堂端上桌的菜盤，哪一樣東西你「最不可能」在裡面找到？', options: ['五顏六色的廉價加工火鍋丸子', '滿滿的原型蔬菜與新鮮菇類', '老師傅細心挑選過的真食材'], answer: 0, explanation: '900 多則評論裡客人最常稱讚的就是：湯底溫潤，而且菜盤沒有多餘的廉價火鍋料！' },
+        { id: 'q5', category: '酒酒召喚術', question: '在川魚堂點完鍋，想召喚店貓『酒酒』親自坐檯陪吃，哪一招最有效？', options: ['對著空氣誠心喊三聲罐罐', '佛系隨緣，本喵值班全看心情', '一次加點十盤肉自動解鎖'], answer: 1, explanation: '酒酒是本店員工，但上班時間非常隨性，今晚有遇到牠巡桌算你運氣爆棚！' },
+        { id: 'q6', category: '獨食友善度', question: '半夜突然不想社交，只想「一個人」靜靜喝碗熱湯，走進川魚堂會很尷尬嗎？', options: ['超尷尬，全場會行注目禮', '完全不會！吧台座位就是為獨食靈魂留的', '不行，規定至少兩人才能開鍋'], answer: 1, explanation: '店內含吧台約 12 個座位，一個人下班來獨享一鍋溫潤藥膳，完全自在不尷尬。' },
+        { id: 'q7', category: '防撲空指南', question: '如果某天你興沖沖走到川魚堂門口，卻發現鐵門拉下來，今天最可能是星期幾？', options: ['星期三（每週固定公休日）', '星期五（大家最想吃鍋的日子）', '星期日（週末收心夜）'], answer: 0, explanation: '筆記起來！川魚堂每週三固定公休讓老師傅與酒酒充電，其餘每天 17:00–01:00 都有營業。' },
+        { id: 'q8', category: '靈魂湯頭辨識', question: '川魚堂每日限量自熬的三款靈魂湯底中，以下哪一個「不是」店裡的招牌？', options: ['養生藥膳鍋', '大漢蒙古鍋', '天香麻辣鍋', '珍珠奶茶起司鍋'], answer: 3, explanation: '我們認真熬湯不走邪教路線！養生藥膳、大漢蒙古、天香麻辣三款皆為每日限量現熬。' },
+        { id: 'q9', category: '深夜導航題', question: '搭捷運準備來川魚堂暖胃，出站時要鎖定哪個出口才不會在深夜裡迷路？', options: ['秀朗橋站 2 號出口', '跟著香味閉著眼睛走', '台北 101 觀景台出口'], answer: 0, explanation: '記好深夜座標：環狀線「秀朗橋站 2 號出口」，出站走過來就能喝到溫潤熱湯！' },
+        { id: 'q10', category: '等鍋滾儀式', question: '鍋剛端上桌還沒滾，這關鍵的 3 分鐘裡，資深深夜饕客通常都在做什麼？', options: ['盯著湯面施展意念加熱術', '玩一局《等鍋滾的 3 分鐘》抽張今晚的酒酒', '趁還沒滾直接把生菜吞下去'], answer: 1, explanation: '熬一鍋好湯要很久，等鍋滾剛好抽一張今晚的專屬郵票，截圖發限動標記 @riverfishsugar！' }
       ];
 
       const FALLBACK_CARDS = [
-        { id: 1, code: 'NO.01', rarity: 'N', name: '呼呼大睡的酒酒', tag: '午夜打盹中', quote: '你先吃，我再睡五分鐘。鍋滾了再叫我。', image: 'images/placeholder-cat.jpg', photoStyle: 'warm-sleepy', icon: '😴' },
-        { id: 2, code: 'NO.02', rarity: 'N', name: '吧台角落的酒酒', tag: '獨食好夥伴', quote: '辛苦了，今晚就把腦袋關機，好好喝口湯吧。', image: 'images/placeholder-cat.jpg', photoStyle: 'amber-bar', icon: '🐾' },
-        { id: 3, code: 'NO.03', rarity: 'R', name: '巡邏店內的酒酒', tag: '湯香品管員', quote: '嗯，這鍋湯底的香味有及格，准你開動。', image: 'images/placeholder-cat.jpg', photoStyle: 'copper-patrol', icon: '🧐' },
-        { id: 4, code: 'NO.04', rarity: 'R', name: '偷看你吃鍋的酒酒', tag: '菜盤糾察隊', quote: '菜盤沒有火鍋料對吧？我替你盯著老師傅的。', image: 'images/placeholder-cat.jpg', photoStyle: 'herbal-fresh', icon: '👀' },
-        { id: 5, code: 'NO.05', rarity: 'R', name: '深夜陪吃員酒酒', tag: '凌晨一點前', quote: '凌晨一點前的熱湯，是留給還沒睡著的靈魂。', image: 'images/placeholder-cat.jpg', photoStyle: 'midnight-moon', icon: '🌙' },
-        { id: 6, code: 'NO.06', rarity: 'SR', name: '今日值班店長酒酒', tag: '店長親自巡桌', quote: '你今天運氣不錯，有遇到本喵親自巡桌。', image: 'images/placeholder-cat.jpg', photoStyle: 'golden-boss', icon: '👑' },
-        { id: 7, code: 'NO.07', rarity: 'SR', name: '無牛油麻辣守護貓', tag: '香麻不燥熱', quote: '香麻但不燥熱，不吃牛也可以安心吃爆！', image: 'images/placeholder-cat.jpg', photoStyle: 'spicy-crimson', icon: '🔥' },
-        { id: 8, code: 'NO.08', rarity: 'SSR', name: '隱藏版：老師傅的背影', tag: '每日限量 20 鍋', quote: '手藝傳下來了，每一鍋限量 20 份的心意也是。', image: 'images/placeholder-cat.jpg', photoStyle: 'master-sepia', icon: '🍲' }
+        { id: 1, collection: 'jiujiu', code: 'NO.01', rarity: 'N', name: '呼呼大睡的酒酒', tag: '午夜打盹中', quote: '你先吃，我再睡五分鐘。鍋滾了再叫我。', image: 'images/placeholder-cat.jpg', photoStyle: 'warm-sleepy', icon: '😴' },
+        { id: 2, collection: 'jiujiu', code: 'NO.02', rarity: 'N', name: '吧台角落的酒酒', tag: '獨食好夥伴', quote: '辛苦了，今晚就把腦袋關機，好好喝口湯吧。', image: 'images/placeholder-cat.jpg', photoStyle: 'amber-bar', icon: '🐾' },
+        { id: 3, collection: 'jiujiu', code: 'NO.03', rarity: 'R', name: '巡邏店內的酒酒', tag: '湯香品管員', quote: '嗯，這鍋湯底的香味有及格，准你開動。', image: 'images/placeholder-cat.jpg', photoStyle: 'copper-patrol', icon: '🧐' },
+        { id: 4, collection: 'jiujiu', code: 'NO.04', rarity: 'R', name: '偷看你吃鍋的酒酒', tag: '菜盤糾察隊', quote: '菜盤沒有火鍋料對吧？我替你盯著老師傅的。', image: 'images/placeholder-cat.jpg', photoStyle: 'herbal-fresh', icon: '👀' },
+        { id: 5, collection: 'jiujiu', code: 'NO.05', rarity: 'R', name: '深夜陪吃員酒酒', tag: '凌晨一點前', quote: '凌晨一點前的熱湯，是留給還沒睡著的靈魂。', image: 'images/placeholder-cat.jpg', photoStyle: 'midnight-moon', icon: '🌙' },
+        { id: 6, collection: 'jiujiu', code: 'NO.06', rarity: 'SR', name: '今日值班店長酒酒', tag: '店長親自巡桌', quote: '你今天運氣不錯，有遇到本喵親自巡桌。', image: 'images/placeholder-cat.jpg', photoStyle: 'golden-boss', icon: '👑' },
+        { id: 7, collection: 'jiujiu', code: 'NO.07', rarity: 'SR', name: '無牛油麻辣守護貓', tag: '香麻不燥熱', quote: '香麻但不燥熱，不吃牛也可以安心吃爆！', image: 'images/placeholder-cat.jpg', photoStyle: 'spicy-crimson', icon: '🔥' },
+        { id: 8, collection: 'jiujiu', code: 'NO.08', rarity: 'SSR', name: '隱藏版：老師傅的背影', tag: '每日限量 20 鍋', quote: '手藝傳下來了，每一鍋限量 20 份的心意也是。', image: 'images/placeholder-cat.jpg', photoStyle: 'master-sepia', icon: '🍲' },
+        { id: 101, collection: 'food', code: '食.01', rarity: 'N', name: '原型蔬菜小菜盤', tag: '零廉價火鍋料', quote: '沒有多餘的加工火鍋料，每一口都是原型食材的清甜。', image: 'images/placeholder-food.jpg', photoStyle: 'herbal-fresh', icon: '🥬' },
+        { id: 102, collection: 'food', code: '食.02', rarity: 'N', name: '深夜吧台獨享鍋', tag: '十二席專屬角落', quote: '下班不用揪人，坐上吧台一個人也能好好喝碗熱湯。', image: 'images/placeholder-food.jpg', photoStyle: 'amber-bar', icon: '🥢' },
+        { id: 103, collection: 'food', code: '食.03', rarity: 'R', name: '溫潤養生藥膳鍋', tag: '每日限量 20 鍋', quote: '慢火細熬的溫和藥香，喝完身子暖了、心也跟著靜了。', image: 'images/placeholder-food.jpg', photoStyle: 'warm-sleepy', icon: '🌿' },
+        { id: 104, collection: 'food', code: '食.04', rarity: 'R', name: '草原大漢蒙古鍋', tag: '濃香不膩口', quote: '香氣厚實卻溫順不嗆，肉片涮兩下不用沾醬就很夠味。', image: 'images/placeholder-food.jpg', photoStyle: 'copper-patrol', icon: '🫕' },
+        { id: 105, collection: 'food', code: '食.05', rarity: 'SR', name: '無牛油天香麻辣鍋', tag: '不吃牛也能喝', quote: '香麻帶勁卻不燥熱，堅持不用牛油，不吃牛也能安心吃爆。', image: 'images/placeholder-food.jpg', photoStyle: 'spicy-crimson', icon: '🌶️' },
+        { id: 106, collection: 'food', code: '食.06', rarity: 'SSR', name: '限量 20 鍋的頭湯', tag: '今日開鍋第一碗', quote: '每日開鍋第一批精華，深夜遇見這碗頭湯算你特別有緣。', image: 'images/placeholder-food.jpg', photoStyle: 'master-sepia', icon: '✨' }
       ];
 
       const RARITY_LABELS = { N: '日常 N', R: '常客 R', SR: '珍稀 SR', SSR: '隱藏 SSR' };
@@ -1761,8 +1700,12 @@
       let questionBank = [...FALLBACK_QUESTIONS];
       let cardCollection = [...FALLBACK_CARDS];
 
+      function getCardCollectionKey(card) {
+        return card.collection === 'food' ? 'food' : 'jiujiu';
+      }
+
       /* =========================================
-         2. Live Postmark Timestamp Formatter
+         2. Live Postmark & Business Day (04:00 AM Rollover)
          ========================================= */
       function formatPostmarkStamp(dateInput) {
         const d = dateInput ? new Date(dateInput) : new Date();
@@ -1780,26 +1723,36 @@
         };
       }
 
+      // Business day rolls over at 04:00 AM local time so midnight visits (e.g. 23:50 -> 00:20) count as ONE visit
+      function getBusinessDateKey(dateInput) {
+        const d = dateInput ? new Date(dateInput) : new Date();
+        const shifted = new Date(d.getTime() - 4 * 60 * 60 * 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${shifted.getFullYear()}-${pad(shifted.getMonth() + 1)}-${pad(shifted.getDate())}`;
+      }
+
       /* =========================================
-         3. Safe localStorage Persistence (with unlockedAt timestamps)
+         3. Safe localStorage Persistence
          ========================================= */
-      let memoryFallbackSave = { visitCount: 0, unlockedIds: [], unlockedAt: {} };
+      let memoryFallbackSave = { visitCount: 0, lastVisitBizDate: '', unlockedIds: [], unlockedAt: {} };
 
       function loadSaveData() {
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { visitCount: 0, unlockedIds: [], unlockedAt: {} };
+          if (!raw) return { visitCount: 0, lastVisitBizDate: '', unlockedIds: [], unlockedAt: {} };
           const parsed = JSON.parse(raw);
           const visitCount = Number.isInteger(parsed.visitCount) && parsed.visitCount >= 0 ? parsed.visitCount : 0;
+          const lastVisitBizDate = typeof parsed.lastVisitBizDate === 'string' ? parsed.lastVisitBizDate : '';
           const validIds = new Set(cardCollection.map((c) => c.id));
           const unlockedIds = Array.isArray(parsed.unlockedIds)
             ? Array.from(new Set(parsed.unlockedIds.filter((id) => validIds.has(id))))
             : [];
           const unlockedAt = parsed.unlockedAt && typeof parsed.unlockedAt === 'object' ? { ...parsed.unlockedAt } : {};
-          return { visitCount, unlockedIds, unlockedAt };
+          return { visitCount, lastVisitBizDate, unlockedIds, unlockedAt };
         } catch (err) {
           return {
             visitCount: memoryFallbackSave.visitCount,
+            lastVisitBizDate: memoryFallbackSave.lastVisitBizDate,
             unlockedIds: [...memoryFallbackSave.unlockedIds],
             unlockedAt: { ...memoryFallbackSave.unlockedAt }
           };
@@ -1809,6 +1762,7 @@
       function persistSaveData(data) {
         memoryFallbackSave = {
           visitCount: data.visitCount,
+          lastVisitBizDate: data.lastVisitBizDate,
           unlockedIds: [...data.unlockedIds],
           unlockedAt: { ...data.unlockedAt }
         };
@@ -1818,7 +1772,7 @@
       }
 
       function clearSaveData() {
-        memoryFallbackSave = { visitCount: 0, unlockedIds: [], unlockedAt: {} };
+        memoryFallbackSave = { visitCount: 0, lastVisitBizDate: '', unlockedIds: [], unlockedAt: {} };
         try {
           window.localStorage.removeItem(STORAGE_KEY);
         } catch (err) {}
@@ -1828,6 +1782,7 @@
          4. State & DOM References
          ========================================= */
       let saveData = loadSaveData();
+      let activeCollectionTab = 'jiujiu';
       let lastDrawnContext = null;
       let detailCardContext = null;
 
@@ -1850,13 +1805,15 @@
 
       const el = {
         homeProgressText: document.getElementById('home-progress-text'),
-        homeStampSlots: document.getElementById('home-stamp-slots'),
+        homeJiujiuCount: document.getElementById('home-jiujiu-count'),
+        homeFoodCount: document.getElementById('home-food-count'),
+        btnHomeJiujiu: document.getElementById('btn-home-jiujiu'),
+        btnHomeFood: document.getElementById('btn-home-food'),
         btnStartQuiz: document.getElementById('btn-start-quiz'),
         btnOpenCollection: document.getElementById('btn-open-collection'),
 
         btnQuizExit: document.getElementById('btn-quiz-exit'),
         quizStepBadge: document.getElementById('quiz-step-badge'),
-        quizTimerText: document.getElementById('quiz-timer-text'),
         timerProgressbar: document.getElementById('timer-progressbar'),
         timerFill: document.getElementById('timer-fill'),
         questionKicker: document.getElementById('question-kicker'),
@@ -1876,6 +1833,7 @@
         resultNewStamp: document.getElementById('result-new-stamp'),
         resultRarityTag: document.getElementById('result-rarity-tag'),
         resultCardImg: document.getElementById('result-card-img'),
+        resultPmShop: document.getElementById('result-pm-shop'),
         resultPmDate: document.getElementById('result-pm-date'),
         resultPmTime: document.getElementById('result-pm-time'),
         resultCardTag: document.getElementById('result-card-tag'),
@@ -1888,6 +1846,10 @@
         btnPlayAgain: document.getElementById('btn-play-again'),
 
         collectionSummary: document.getElementById('collection-summary'),
+        colTabJiujiu: document.getElementById('col-tab-jiujiu'),
+        colTabFood: document.getElementById('col-tab-food'),
+        tabJiujiuStat: document.getElementById('tab-jiujiu-stat'),
+        tabFoodStat: document.getElementById('tab-food-stat'),
         collectionGrid: document.getElementById('collection-grid'),
         btnCollectionHome: document.getElementById('btn-collection-home'),
         btnCollectionPlay: document.getElementById('btn-collection-play'),
@@ -1903,6 +1865,7 @@
         detailCardCode: document.getElementById('detail-card-code'),
         detailRarityTag: document.getElementById('detail-rarity-tag'),
         detailCardImg: document.getElementById('detail-card-img'),
+        detailPmShop: document.getElementById('detail-pm-shop'),
         detailPmDate: document.getElementById('detail-pm-date'),
         detailPmTime: document.getElementById('detail-pm-time'),
         detailCardTag: document.getElementById('detail-card-tag'),
@@ -1951,6 +1914,21 @@
         }
       }
 
+      function getCollectionStats() {
+        const jiujiuCards = cardCollection.filter((c) => getCardCollectionKey(c) === 'jiujiu');
+        const foodCards = cardCollection.filter((c) => getCardCollectionKey(c) === 'food');
+        const jiujiuUnlocked = jiujiuCards.filter((c) => saveData.unlockedIds.includes(c.id)).length;
+        const foodUnlocked = foodCards.filter((c) => saveData.unlockedIds.includes(c.id)).length;
+        return {
+          jiujiuCards,
+          foodCards,
+          jiujiuUnlocked,
+          foodUnlocked,
+          totalUnlocked: jiujiuUnlocked + foodUnlocked,
+          totalCards: cardCollection.length
+        };
+      }
+
       function bindCardTilt(cardEl) {
         const glare = cardEl.querySelector('.card-glare');
         function onMove(clientX, clientY) {
@@ -1980,24 +1958,16 @@
          ========================================= */
       function renderHome() {
         saveData = loadSaveData();
-        const collected = saveData.unlockedIds.length;
-        const total = cardCollection.length;
+        const stats = getCollectionStats();
 
         el.homeProgressText.innerHTML =
-          `已來訪 <strong>${saveData.visitCount}</strong> 次｜圖鑑收集 <strong>${collected}/${total}</strong> 張`;
-
-        el.homeStampSlots.innerHTML = '';
-        cardCollection.forEach((card, idx) => {
-          const stamped = saveData.unlockedIds.includes(card.id);
-          const slot = document.createElement('span');
-          slot.className = 'stamp-slot' + (stamped ? ' is-stamped' : '');
-          slot.textContent = stamped ? '🐾' : String(idx + 1);
-          el.homeStampSlots.appendChild(slot);
-        });
+          `已來訪 <strong>${saveData.visitCount}</strong> 次｜總收集 <strong>${stats.totalUnlocked}/${stats.totalCards}</strong> 張`;
+        el.homeJiujiuCount.textContent = `${stats.jiujiuUnlocked} / ${stats.jiujiuCards.length} 張`;
+        el.homeFoodCount.textContent = `${stats.foodUnlocked} / ${stats.foodCards.length} 張`;
       }
 
       /* =========================================
-         7. Screen 2: Quiz Flow
+         7. Screen 2: Quiz Flow (Untimed, Self-Paced)
          ========================================= */
       function startQuiz() {
         clearQuizTimers();
@@ -2027,11 +1997,7 @@
         el.feedbackPanel.className = 'feedback-panel';
         el.btnNextQuestion.textContent = qNum === totalQ ? '蓋上今晚郵戳！揭曉小卡' : '下一題';
 
-        // Calm question step progress (no countdown pressure)
         el.timerFill.style.transform = `scaleX(${qNum / totalQ})`;
-        el.timerFill.classList.remove('is-urgent');
-        el.quizTimerText.classList.remove('is-urgent');
-        el.quizTimerText.textContent = '慢慢想・不限時';
         el.timerProgressbar.setAttribute('aria-valuemax', String(totalQ));
         el.timerProgressbar.setAttribute('aria-valuenow', String(qNum));
 
@@ -2093,7 +2059,7 @@
       }
 
       /* =========================================
-         8. Draw Card, Capture Live Timestamp & Render Result
+         8. Mixed Pool Gacha, Business-Day Visit Count & Result Card
          ========================================= */
       function drawCardByScore(correctCount) {
         let weights;
@@ -2137,6 +2103,7 @@
             break;
           }
         }
+        // Mixed pool across BOTH Jiujiu and Food cards in the chosen rarity
         const pool = cardCollection.filter((c) => c.rarity === chosenRarity);
         return pool[Math.floor(Math.random() * pool.length)];
       }
@@ -2144,14 +2111,19 @@
       function triggerRevealAndFinish() {
         clearQuizTimers();
         const card = drawCardByScore(quizState.correctCount);
-        const nowStamp = formatPostmarkStamp(new Date());
+        const now = new Date();
+        const nowStamp = formatPostmarkStamp(now);
+        const bizDateKey = getBusinessDateKey(now);
         const isNew = !saveData.unlockedIds.includes(card.id);
 
-        saveData.visitCount += 1;
+        // Count visit once per business day (04:00 AM rollover)
+        if (saveData.lastVisitBizDate !== bizDateKey) {
+          saveData.visitCount += 1;
+          saveData.lastVisitBizDate = bizDateKey;
+        }
         if (isNew) {
           saveData.unlockedIds.push(card.id);
         }
-        // Save first-unlocked timestamp (if already unlocked without timestamp, backfill it)
         if (!saveData.unlockedAt[String(card.id)]) {
           saveData.unlockedAt[String(card.id)] = nowStamp.iso;
         }
@@ -2171,29 +2143,37 @@
         }, REVEAL_DELAY_MS);
       }
 
+      function getCardHeaderLabel(card) {
+        const col = getCardCollectionKey(card);
+        const prefix = col === 'food' ? '食味' : '酒酒';
+        return `川魚堂・${prefix} ${card.code || `NO.0${card.id}`}`;
+      }
+
       function renderResultCard(card, recordText, isNew, stamp) {
-        el.resultStoryCard.className = `story-card rarity-${card.rarity}`;
+        const col = getCardCollectionKey(card);
+        el.resultStoryCard.className = `story-card collection-${col} rarity-${card.rarity}`;
         el.resultStoryCard.style.transform = '';
-        el.resultCardCode.textContent = `川魚堂・${card.code || `NO.0${card.id}`}`;
+        el.resultCardCode.textContent = getCardHeaderLabel(card);
         el.resultRarityTag.className = `rarity-tag rarity-tag-${card.rarity}`;
         el.resultRarityTag.textContent = RARITY_LABELS[card.rarity] || card.rarity;
         el.resultNewStamp.hidden = !isNew;
 
-        el.resultCardImg.src = card.image || 'images/placeholder-cat.jpg';
+        el.resultCardImg.src = card.image || (col === 'food' ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
         el.resultCardImg.alt = card.name;
         el.resultCardImg.className = `mood-${card.photoStyle || 'warm-sleepy'}`;
 
+        el.resultPmShop.textContent = col === 'food' ? '川魚堂味' : '川魚堂';
         el.resultPmDate.textContent = stamp.dateStr;
         el.resultPmTime.textContent = stamp.timeStr;
 
-        el.resultCardTag.textContent = `— ${card.tag || '值班中'} —`;
+        el.resultCardTag.textContent = `— ${card.tag || (col === 'food' ? '深夜好味' : '值班中')} —`;
         el.resultCardName.textContent = card.name;
         el.resultCardQuote.textContent = `「${card.quote}」`;
         el.resultRecordPill.textContent = recordText;
       }
 
       /* =========================================
-         9. 9:16 PNG Exporter (Style B2 + Live Postmark + Style A Ticket Stub)
+         9. 9:16 PNG Exporter (Jiujiu Sage / Food Copper + Live Postmark)
          ========================================= */
       function drawRoundedRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -2225,12 +2205,13 @@
       async function exportCardPng(card, recordText, isNew, stamp) {
         const W = 1080;
         const H = 1920;
+        const col = getCardCollectionKey(card);
+        const isFood = col === 'food';
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Paper background by rarity
         const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         if (card.rarity === 'SSR') {
           bgGrad.addColorStop(0, '#fdf8ec');
@@ -2246,7 +2227,6 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Gold flecks for SR / SSR
         if (card.rarity === 'SR' || card.rarity === 'SSR') {
           const flecks = [
             [80, 110, 22, 14, 0.3], [940, 180, 28, 16, -0.4], [64, 780, 18, 18, 0.5],
@@ -2265,24 +2245,23 @@
           ctx.restore();
         }
 
-        // Inner vintage double border
-        const frameColor = card.rarity === 'SSR' || card.rarity === 'SR' ? '#9b6b1c' : '#2b4234';
+        const accentColor = isFood ? '#8c4a1f' : '#2b4234';
+        const frameColor = (card.rarity === 'SSR' || card.rarity === 'SR') ? '#9b6b1c' : accentColor;
         drawRoundedRect(ctx, 42, 42, W - 84, H - 84, 34);
         ctx.strokeStyle = frameColor;
         ctx.lineWidth = 6;
         ctx.stroke();
 
-        // Top header bar
         ctx.fillStyle = frameColor;
-        ctx.font = '900 38px "Noto Serif TC", serif';
+        ctx.font = '900 36px "Noto Serif TC", serif';
         ctx.textAlign = 'left';
-        ctx.fillText(`川魚堂・${card.code || `NO.0${card.id}`}`, 84, 130);
+        ctx.fillText(getCardHeaderLabel(card), 84, 130);
 
         const rarityLabel = RARITY_LABELS[card.rarity] || card.rarity;
         ctx.font = '900 32px "Noto Serif TC", serif';
         const rW = ctx.measureText(rarityLabel).width + 52;
         drawRoundedRect(ctx, W - 84 - rW, 88, rW, 56, 10);
-        ctx.fillStyle = card.rarity === 'SSR' ? '#b37e24' : (card.rarity === 'SR' ? '#b9382a' : (card.rarity === 'R' ? '#2b4234' : '#e6dccb'));
+        ctx.fillStyle = card.rarity === 'SSR' ? '#b37e24' : (card.rarity === 'SR' ? '#b9382a' : (card.rarity === 'R' ? accentColor : '#e6dccb'));
         ctx.fill();
         ctx.fillStyle = card.rarity === 'N' ? '#4a3d31' : '#fffaf0';
         ctx.textAlign = 'center';
@@ -2297,7 +2276,6 @@
           ctx.fillText('NEW!', W - 84 - rW - 71, 126);
         }
 
-        // Top divider rule
         ctx.beginPath();
         ctx.moveTo(84, 168);
         ctx.lineTo(W - 84, 168);
@@ -2306,10 +2284,7 @@
         ctx.stroke();
 
         // Postage Stamp Photo Frame
-        const sx = 104;
-        const sy = 216;
-        const sw = W - 208;
-        const sh = 796;
+        const sx = 104, sy = 216, sw = W - 208, sh = 796;
         ctx.save();
         ctx.shadowColor = 'rgba(48, 35, 22, 0.16)';
         ctx.shadowBlur = 32;
@@ -2318,7 +2293,6 @@
         ctx.fillRect(sx, sy, sw, sh);
         ctx.restore();
 
-        // Dotted postage stamp border
         ctx.save();
         ctx.setLineDash([8, 10]);
         ctx.strokeStyle = '#bfb19c';
@@ -2326,11 +2300,7 @@
         ctx.strokeRect(sx, sy, sw, sh);
         ctx.restore();
 
-        // Draw Cat Photo aligned near top (4%)
-        const px = sx + 22;
-        const py = sy + 22;
-        const pw = sw - 44;
-        const ph = sh - 44;
+        const px = sx + 22, py = sy + 22, pw = sw - 44, ph = sh - 44;
         ctx.save();
         ctx.beginPath();
         ctx.rect(px, py, pw, ph);
@@ -2341,49 +2311,47 @@
             i.crossOrigin = 'anonymous';
             i.onload = () => resolve(i);
             i.onerror = reject;
-            i.src = card.image || 'images/placeholder-cat.jpg';
+            i.src = card.image || (isFood ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
           });
           const scale = Math.max(pw / img.width, ph / img.height);
           const dw = img.width * scale;
           const dh = img.height * scale;
-          const dx = px + (pw - dw) / 2;
-          const dy = py + (ph - dh) * 0.04;
-          ctx.drawImage(img, dx, dy, dw, dh);
+          ctx.drawImage(img, px + (pw - dw) / 2, py + (ph - dh) * 0.04, dw, dh);
         } catch (err) {
           ctx.fillStyle = '#e8dfd0';
           ctx.fillRect(px, py, pw, ph);
         }
         ctx.restore();
 
-        // Dynamic Circular Postmark overlapping bottom-right corner
-        const pmX = sx + sw - 28;
-        const pmY = sy + sh - 24;
-        const pmR = 110;
+        // Dynamic Circular Postmark
+        const pmColor = isFood ? 'rgba(140, 74, 31, 0.88)' : 'rgba(185, 56, 42, 0.86)';
         ctx.save();
-        ctx.translate(pmX, pmY);
+        ctx.translate(sx + sw - 28, sy + sh - 24);
         ctx.rotate(-0.2);
         ctx.beginPath();
-        ctx.arc(0, 0, pmR, 0, Math.PI * 2);
+        ctx.arc(0, 0, 110, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(250, 246, 238, 0.88)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(185, 56, 42, 0.82)';
+        ctx.strokeStyle = pmColor;
         ctx.lineWidth = 6;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(0, 0, pmR - 14, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(185, 56, 42, 0.45)';
+        ctx.arc(0, 0, 96, 0, Math.PI * 2);
+        ctx.strokeStyle = pmColor;
+        ctx.globalAlpha = 0.5;
         ctx.lineWidth = 3;
         ctx.stroke();
+        ctx.globalAlpha = 1;
 
-        ctx.fillStyle = 'rgba(185, 56, 42, 0.92)';
+        ctx.fillStyle = pmColor;
         ctx.textAlign = 'center';
-        ctx.font = '900 28px "Noto Serif TC", serif';
-        ctx.fillText('川魚堂', 0, -40);
+        ctx.font = '900 26px "Noto Serif TC", serif';
+        ctx.fillText(isFood ? '川魚堂味' : '川魚堂', 0, -40);
         ctx.beginPath();
         ctx.moveTo(-64, -22); ctx.lineTo(64, -22);
         ctx.moveTo(-64, 22); ctx.lineTo(64, 22);
-        ctx.strokeStyle = 'rgba(185, 56, 42, 0.48)';
+        ctx.strokeStyle = pmColor;
         ctx.lineWidth = 3;
         ctx.stroke();
         ctx.font = '900 32px "Noto Sans TC", sans-serif';
@@ -2392,7 +2360,6 @@
         ctx.fillText(stamp.timeStr, 0, 62);
         ctx.restore();
 
-        // Subtag + Character Name
         ctx.textAlign = 'center';
         ctx.fillStyle = '#b86c28';
         ctx.font = '700 32px "Noto Sans TC", sans-serif';
@@ -2402,11 +2369,10 @@
         ctx.font = '900 62px "Noto Serif TC", serif';
         ctx.fillText(card.name, W / 2, 1172);
 
-        // Quote Box
         drawRoundedRect(ctx, 84, 1216, W - 168, 176, 20);
-        ctx.fillStyle = 'rgba(63, 93, 74, 0.08)';
+        ctx.fillStyle = isFood ? 'rgba(140, 74, 31, 0.08)' : 'rgba(63, 93, 74, 0.08)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(63, 93, 74, 0.18)';
+        ctx.strokeStyle = isFood ? 'rgba(140, 74, 31, 0.2)' : 'rgba(63, 93, 74, 0.18)';
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -2416,18 +2382,17 @@
         const qStart = 1308 - ((qLines.length - 1) * 54) / 2;
         qLines.forEach((ln, idx) => ctx.fillText(ln, W / 2, qStart + idx * 54));
 
-        // Style A Perforated Ticket Divider
+        // Ticket Divider
         ctx.save();
         ctx.setLineDash([16, 14]);
         ctx.beginPath();
         ctx.moveTo(84, 1460);
         ctx.lineTo(W - 84, 1460);
-        ctx.strokeStyle = 'rgba(63, 93, 74, 0.45)';
+        ctx.strokeStyle = isFood ? 'rgba(140, 74, 31, 0.45)' : 'rgba(63, 93, 74, 0.45)';
         ctx.lineWidth = 4;
         ctx.stroke();
         ctx.restore();
 
-        // Side notches
         [0, W].forEach((nx) => {
           ctx.beginPath();
           ctx.arc(nx, 1460, 28, 0, Math.PI * 2);
@@ -2435,11 +2400,10 @@
           ctx.fill();
         });
 
-        // Ticket Stub Pill & Store Info
         ctx.font = '700 34px "Noto Sans TC", sans-serif';
         const recW = ctx.measureText(recordText).width + 76;
         drawRoundedRect(ctx, (W - recW) / 2, 1510, recW, 68, 34);
-        ctx.fillStyle = card.rarity === 'SSR' ? '#8c5f18' : '#2b4234';
+        ctx.fillStyle = card.rarity === 'SSR' ? '#8c5f18' : accentColor;
         ctx.fill();
         ctx.fillStyle = '#faf5ec';
         ctx.fillText(recordText, W / 2, 1556);
@@ -2456,7 +2420,7 @@
         try {
           const dataUrl = canvas.toDataURL('image/png');
           const link = document.createElement('a');
-          link.download = `chuanyutang-${card.code || card.id}.png`;
+          link.download = `chuanyutang-${col}-${card.id}.png`;
           link.href = dataUrl;
           link.click();
           showToast('已儲存 9:16 郵票收藏卡！發 IG 限動記得標記 @riverfishsugar');
@@ -2466,21 +2430,38 @@
       }
 
       /* =========================================
-         10. Screen 4: Collection (with saved postmark time)
+         10. Screen 4: Dual Collection Rendering
          ========================================= */
+      function openCollectionScreen(tabKey) {
+        if (tabKey === 'jiujiu' || tabKey === 'food') {
+          activeCollectionTab = tabKey;
+        }
+        renderCollection();
+        showScreen('collection');
+      }
+
       function renderCollection() {
         saveData = loadSaveData();
-        const collected = saveData.unlockedIds.length;
-        const total = cardCollection.length;
+        const stats = getCollectionStats();
 
-        el.collectionSummary.textContent = `已收集 ${collected}/${total} 張｜已來訪 ${saveData.visitCount} 次`;
+        el.collectionSummary.textContent = `總收集 ${stats.totalUnlocked}/${stats.totalCards} 張｜已來訪 ${saveData.visitCount} 次`;
+        el.tabJiujiuStat.textContent = `(${stats.jiujiuUnlocked}/${stats.jiujiuCards.length})`;
+        el.tabFoodStat.textContent = `(${stats.foodUnlocked}/${stats.foodCards.length})`;
+
+        el.colTabJiujiu.classList.toggle('is-active', activeCollectionTab === 'jiujiu');
+        el.colTabJiujiu.setAttribute('aria-selected', String(activeCollectionTab === 'jiujiu'));
+        el.colTabFood.classList.toggle('is-active', activeCollectionTab === 'food');
+        el.colTabFood.setAttribute('aria-selected', String(activeCollectionTab === 'food'));
+
+        const activeList = activeCollectionTab === 'food' ? stats.foodCards : stats.jiujiuCards;
         el.collectionGrid.innerHTML = '';
 
-        cardCollection.forEach((card) => {
+        activeList.forEach((card) => {
+          const col = getCardCollectionKey(card);
           const unlocked = saveData.unlockedIds.includes(card.id);
           const item = document.createElement(unlocked ? 'button' : 'div');
           if (unlocked) item.type = 'button';
-          item.className = `col-card ${unlocked ? `is-unlocked rarity-${card.rarity}` : 'is-locked'}`;
+          item.className = `col-card collection-${col} ${unlocked ? `is-unlocked rarity-${card.rarity}` : 'is-locked'}`;
           item.setAttribute('data-card-id', String(card.id));
 
           const codeStr = card.code || `NO.0${card.id}`;
@@ -2491,7 +2472,7 @@
 
             item.innerHTML = `
               <div class="col-thumb-wrap">
-                <img src="${card.image || 'images/placeholder-cat.jpg'}" alt="${card.name}" class="mood-${card.photoStyle || 'warm-sleepy'}" loading="lazy" />
+                <img src="${card.image || (col === 'food' ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg')}" alt="${card.name}" class="mood-${card.photoStyle || 'warm-sleepy'}" loading="lazy" />
                 <div class="col-thumb-badges">
                   <span class="col-num-pill">${codeStr}</span>
                   <span class="rarity-tag rarity-tag-${card.rarity}">${card.rarity}</span>
@@ -2503,19 +2484,27 @@
             `;
             item.addEventListener('click', () => openCardDetail(card));
           } else {
+            const silhouetteSvg = col === 'food'
+              ? `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" opacity="0.45">
+                   <path d="M14 34 H50 C50 47, 43 54, 32 54 C21 54, 14 47, 14 34 Z" stroke="#8C4A1F" stroke-width="2.2" fill="rgba(140,74,31,0.08)"/>
+                   <ellipse cx="32" cy="34" rx="18" ry="5" stroke="#8C4A1F" stroke-width="2"/>
+                   <path d="M25 22 C23 18, 27 15, 25 11 M32 20 C34 16, 30 13, 32 9 M39 22 C41 18, 37 15, 39 11" stroke="#8C4A1F" stroke-width="2" stroke-linecap="round"/>
+                   <text x="32" y="48" text-anchor="middle" fill="#8C4A1F" font-size="14" font-weight="700" font-family="serif">?</text>
+                 </svg>`
+              : `<svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" opacity="0.45">
+                   <path d="M16 26 L20 12 L30 21 C31.3 20.8 32.7 20.8 34 21 L44 12 L48 26 C51 30 52 35 51 41 C49 50 41 54 32 54 C23 54 15 50 13 41 C12 35 13 30 16 26 Z" stroke="#766758" stroke-width="2.2" fill="rgba(118,103,88,0.08)"/>
+                   <text x="32" y="42" text-anchor="middle" fill="#766758" font-size="18" font-weight="700" font-family="serif">?</text>
+                 </svg>`;
             item.innerHTML = `
               <div class="col-thumb-wrap">
                 <div class="col-thumb-badges">
                   <span class="col-num-pill">${codeStr}</span>
                   <span class="rarity-tag rarity-tag-N" style="opacity:0.55">${card.rarity}</span>
                 </div>
-                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" opacity="0.45">
-                  <path d="M16 26 L20 12 L30 21 C31.3 20.8 32.7 20.8 34 21 L44 12 L48 26 C51 30 52 35 51 41 C49 50 41 54 32 54 C23 54 15 50 13 41 C12 35 13 30 16 26 Z" stroke="#766758" stroke-width="2.2" fill="rgba(118,103,88,0.08)"/>
-                  <text x="32" y="42" text-anchor="middle" fill="#766758" font-size="18" font-weight="700" font-family="serif">?</text>
-                </svg>
+                ${silhouetteSvg}
               </div>
               <h3 class="col-name">???</h3>
-              <p class="col-quote">等鍋滾時來遇見牠</p>
+              <p class="col-quote">${col === 'food' ? '等鍋滾時來品嚐吧' : '等鍋滾時來遇見牠'}</p>
             `;
           }
 
@@ -2524,24 +2513,30 @@
       }
 
       function openCardDetail(card) {
+        const col = getCardCollectionKey(card);
+        const stats = getCollectionStats();
         const savedIso = saveData.unlockedAt[String(card.id)];
         const stamp = formatPostmarkStamp(savedIso || new Date());
-        const recordText = `收錄於 ${stamp.fullStr}｜圖鑑 ${saveData.unlockedIds.length}/${cardCollection.length}`;
+        const colProgress = col === 'food'
+          ? `美食帖 ${stats.foodUnlocked}/${stats.foodCards.length}`
+          : `酒酒冊 ${stats.jiujiuUnlocked}/${stats.jiujiuCards.length}`;
+        const recordText = `收錄於 ${stamp.fullStr}｜${colProgress}`;
         detailCardContext = { card, recordText, stamp };
 
-        el.detailStoryCard.className = `story-card rarity-${card.rarity}`;
+        el.detailStoryCard.className = `story-card collection-${col} rarity-${card.rarity}`;
         el.detailStoryCard.style.transform = '';
-        el.detailCardCode.textContent = `川魚堂・${card.code || `NO.0${card.id}`}`;
+        el.detailCardCode.textContent = getCardHeaderLabel(card);
         el.detailRarityTag.className = `rarity-tag rarity-tag-${card.rarity}`;
         el.detailRarityTag.textContent = RARITY_LABELS[card.rarity] || card.rarity;
-        el.detailCardImg.src = card.image || 'images/placeholder-cat.jpg';
+        el.detailCardImg.src = card.image || (col === 'food' ? 'images/placeholder-food.jpg' : 'images/placeholder-cat.jpg');
         el.detailCardImg.alt = card.name;
         el.detailCardImg.className = `mood-${card.photoStyle || 'warm-sleepy'}`;
 
+        el.detailPmShop.textContent = col === 'food' ? '川魚堂味' : '川魚堂';
         el.detailPmDate.textContent = stamp.dateStr;
         el.detailPmTime.textContent = stamp.timeStr;
 
-        el.detailCardTag.textContent = `— ${card.tag || '值班中'} —`;
+        el.detailCardTag.textContent = `— ${card.tag || (col === 'food' ? '深夜好味' : '值班中')} —`;
         el.detailCardName.textContent = card.name;
         el.detailCardQuote.textContent = `「${card.quote}」`;
         el.detailRecordPill.textContent = recordText;
@@ -2576,9 +2571,13 @@
       bindCardTilt(el.detailStoryCard);
 
       el.btnStartQuiz.addEventListener('click', startQuiz);
-      el.btnOpenCollection.addEventListener('click', () => { renderCollection(); showScreen('collection'); });
+      el.btnOpenCollection.addEventListener('click', () => openCollectionScreen(activeCollectionTab));
+      el.btnHomeJiujiu.addEventListener('click', () => openCollectionScreen('jiujiu'));
+      el.btnHomeFood.addEventListener('click', () => openCollectionScreen('food'));
+
       el.btnQuizExit.addEventListener('click', () => { renderHome(); showScreen('home'); });
       el.btnNextQuestion.addEventListener('click', advanceQuiz);
+
       el.btnShareStory.addEventListener('click', () => {
         showToast('直接手機截圖發限動，並標記 @riverfishsugar 吧！');
       });
@@ -2587,8 +2586,14 @@
           exportCardPng(lastDrawnContext.card, lastDrawnContext.recordText, lastDrawnContext.isNew, lastDrawnContext.stamp);
         }
       });
-      el.btnResultCollection.addEventListener('click', () => { renderCollection(); showScreen('collection'); });
+      el.btnResultCollection.addEventListener('click', () => {
+        const targetTab = lastDrawnContext ? getCardCollectionKey(lastDrawnContext.card) : 'jiujiu';
+        openCollectionScreen(targetTab);
+      });
       el.btnPlayAgain.addEventListener('click', startQuiz);
+
+      el.colTabJiujiu.addEventListener('click', () => { activeCollectionTab = 'jiujiu'; renderCollection(); });
+      el.colTabFood.addEventListener('click', () => { activeCollectionTab = 'food'; renderCollection(); });
       el.btnCollectionHome.addEventListener('click', () => { renderHome(); showScreen('home'); });
       el.btnCollectionPlay.addEventListener('click', startQuiz);
 
