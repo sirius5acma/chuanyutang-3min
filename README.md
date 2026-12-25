@@ -53,6 +53,8 @@
 
 ## 開發迭代歷程（v1 → v4）
 
+![v1 暗黑版與最終版 Style B 宣紙雙郵票 Before / After 對比](./report-assets/before-after-v1-vs-final.png)
+
 ![v1 到 v4 產品迭代演進歷程](./report-assets/flow-iteration.png)
 
 ---
