@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "code": "NO.01",
+    "rarity": "N",
+    "name": "呼呼大睡的酒酒",
+    "tag": "午夜打盹中",
+    "quote": "你先吃，我再睡五分鐘。鍋滾了再叫我。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "warm-sleepy",
+    "icon": "😴"
+  },
+  {
+    "id": 2,
+    "code": "NO.02",
+    "rarity": "N",
+    "name": "吧台角落的酒酒",
+    "tag": "獨食好夥伴",
+    "quote": "辛苦了，今晚就把腦袋關機，好好喝口湯吧。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "amber-bar",
+    "icon": "🐾"
+  },
+  {
+    "id": 3,
+    "code": "NO.03",
+    "rarity": "R",
+    "name": "巡邏店內的酒酒",
+    "tag": "湯香品管員",
+    "quote": "嗯，這鍋湯底的香味有及格，准你開動。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "copper-patrol",
+    "icon": "🧐"
+  },
+  {
+    "id": 4,
+    "code": "NO.04",
+    "rarity": "R",
+    "name": "偷看你吃鍋的酒酒",
+    "tag": "菜盤糾察隊",
+    "quote": "菜盤沒有火鍋料對吧？我替你盯著老師傅的。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "herbal-fresh",
+    "icon": "👀"
+  },
+  {
+    "id": 5,
+    "code": "NO.05",
+    "rarity": "R",
+    "name": "深夜陪吃員酒酒",
+    "tag": "凌晨一點前",
+    "quote": "凌晨一點前的熱湯，是留給還沒睡著的靈魂。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "midnight-moon",
+    "icon": "🌙"
+  },
+  {
+    "id": 6,
+    "code": "NO.06",
+    "rarity": "SR",
+    "name": "今日值班店長酒酒",
+    "tag": "店長親自巡桌",
+    "quote": "你今天運氣不錯，有遇到本喵親自巡桌。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "golden-boss",
+    "icon": "👑"
+  },
+  {
+    "id": 7,
+    "code": "NO.07",
+    "rarity": "SR",
+    "name": "無牛油麻辣守護貓",
+    "tag": "香麻不燥熱",
+    "quote": "香麻但不燥熱，不吃牛也可以安心吃爆！",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "spicy-crimson",
+    "icon": "🔥"
+  },
+  {
+    "id": 8,
+    "code": "NO.08",
+    "rarity": "SSR",
+    "name": "隱藏版：老師傅的背影",
+    "tag": "每日限量 20 鍋",
+    "quote": "手藝傳下來了，每一鍋限量 20 份的心意也是。",
+    "image": "images/placeholder-cat.jpg",
+    "photoStyle": "master-sepia",
+    "icon": "🍲"
+  }
+]

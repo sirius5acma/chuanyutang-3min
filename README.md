@@ -2,18 +2,18 @@
 
 > 熬一鍋湯要很久，等鍋滾只需要一場小挑戰。
 
-為 **川魚堂 藥膳火鍋** 打造的單頁式純前端互動小遊戲，無後端、無外部 API，所有來訪次數與圖鑑紀錄皆儲存於瀏覽器 `localStorage`，支援手機直式瀏覽並可直接部署於 GitHub Pages。
+為 **川魚堂 藥膳火鍋** 打造的單頁式純前端互動小遊戲，無後端、無外部 API，所有來訪次數與圖鑑紀錄皆儲存於瀏覽器 `localStorage`，支援手機直式瀏覽與 GitHub Pages 部署。
 
-## 線上體驗
+## 線上連結
 
-- GitHub Pages：`https://sirius5acma.github.io/chuanyutang-3min/`
+- **玩家小遊戲首頁**：`https://sirius5acma.github.io/chuanyutang-3min/`
+- **免寫程式｜圖鑑與題庫管理小工具**：`https://sirius5acma.github.io/chuanyutang-3min/editor.html`
 
-## 功能特色
+## 如何新增卡片與題目（不用改程式碼）
 
-- **深夜食堂視覺風格**：深色暖木質感背景搭配琥珀／金黃點綴，手機優先版面（桌機版置中最大寬度 `430px`）。
-- **快問快答（3 題／每題 10 秒）**：從內建 6 題川魚堂冷知識題庫隨機抽出 3 題不重複題目，作答即顯示解析。
-- **9:16 比例戰績＋酒酒小卡**：依答對題數決定 `N / R / SR / SSR` 抽卡機率，適合直接手機截圖發 IG 限動並標記 `@riverfishsugar`。
-- **酒酒值班圖鑑（共 8 張）**：網格展示已解鎖與未解鎖卡片，已解鎖卡片可點擊放大檢視，並附低調的「重置本地紀錄」測試功能。
+1. **上傳新貓貓照片**：把新圖片放到本倉庫的 [`images/`](./images/) 資料夾（例如 `images/jiujiu-09.jpg`）。
+2. **開啟視覺化管理工具**：開啟 `https://sirius5acma.github.io/chuanyutang-3min/editor.html`，用表單新增或修改卡片與題目，右側可即時預覽 9:16 卡面。
+3. **複製或下載 JSON 覆蓋**：點「一鍵複製 JSON」或「下載 JSON」，覆蓋 [`data/cards.json`](./data/cards.json) 或 [`data/questions.json`](./data/questions.json) 並 Commit，約 30 秒後 GitHub Pages 就會自動更新（總張數與集章格數皆會自動擴展）。
 
 ## 門市資訊
 
