@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#141210" />
-  <title>川魚堂｜圖鑑與題庫管理小工具</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23E8A849' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23E8A849' font-size='32' font-weight='700' font-family='serif'%3E%E5%B7%9D%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <title>川魚堂｜圖鑑與題庫管理小工具（Demo）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4EFE6'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23B9382A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B9382A' font-size='32' font-weight='900' font-family='serif'%3E%E5%B7%9D%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #12100e;
-      --surface: #1c1814;
-      --elevated: #25201a;
-      --amber: #e8a849;
-      --copper: #d97736;
-      --vermilion: #c94b3b;
-      --text: #f5efe6;
-      --text-muted: #a69787;
-      --border: rgba(232, 168, 73, 0.2);
-      --border-strong: rgba(232, 168, 73, 0.45);
+      --bg: #ede5d8;
+      --surface: #fcfaf5;
+      --elevated: #f3ece0;
+      --ink: #241c16;
+      --ink-muted: #766758;
+      --sage: #3f5d4a;
+      --sage-deep: #2b4234;
+      --amber: #b86c28;
+      --vermilion: #b9382a;
+      --border: rgba(36, 28, 22, 0.14);
+      --border-strong: rgba(36, 28, 22, 0.3);
       --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-serif: "Noto Serif TC", "Songti TC", serif;
     }
@@ -31,7 +32,7 @@
       margin: 0;
       min-height: 100vh;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.6;
     }
@@ -40,14 +41,14 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(18, 16, 14, 0.92);
+      background: rgba(252, 250, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -56,132 +57,134 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-mark {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      color: var(--amber);
+      border-radius: 6px;
+      border: 1.5px solid var(--vermilion);
+      color: var(--vermilion);
       font-family: var(--font-serif);
       font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(232, 168, 73, 0.08);
+      background: rgba(185, 56, 42, 0.06);
     }
 
     .brand h1 {
       margin: 0;
       font-family: var(--font-serif);
       font-size: 18px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-    }
+    .tabs { display: flex; gap: 8px; }
 
     .tab-btn {
       padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
+      background: var(--elevated);
+      color: var(--ink-muted);
+      font-family: var(--font-serif);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .tab-btn.is-active {
-      background: linear-gradient(135deg, #ebb055, #d97736);
-      color: #1c130b;
+      background: var(--ink);
+      color: #faf5ec;
       border-color: transparent;
     }
 
     .back-link {
+      font-family: var(--font-serif);
       font-size: 13px;
-      color: var(--amber);
+      font-weight: 700;
+      color: var(--sage-deep);
       text-decoration: none;
       padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--sage);
+      background: var(--surface);
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
-    .guide-box {
-      background: linear-gradient(135deg, rgba(232, 168, 73, 0.09), rgba(28, 24, 20, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
+    .demo-notice {
+      background: rgba(185, 56, 42, 0.08);
+      border: 1px solid rgba(185, 56, 42, 0.36);
+      border-radius: 14px;
+      padding: 14px 18px;
       font-size: 13.5px;
-      color: #dfd4c5;
+      color: #4f201a;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .demo-notice strong { color: var(--vermilion); font-size: 14px; }
+
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: #473a2f;
     }
 
     .guide-box summary {
       cursor: pointer;
       font-weight: 700;
-      color: var(--amber);
+      color: var(--sage-deep);
       list-style: none;
     }
 
     .guide-steps {
-      margin: 12px 0 0;
+      margin: 10px 0 0;
       padding-left: 20px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .guide-steps a {
-      color: var(--amber);
-    }
+    .guide-steps a { color: var(--vermilion); font-weight: 700; }
 
-    .panel {
-      display: none;
-    }
-
+    .panel { display: none; }
     .panel.is-active {
       display: grid;
       grid-template-columns: 300px 1fr;
       gap: 20px;
       align-items: start;
     }
-
-    .panel-cards.is-active {
-      grid-template-columns: 270px 1fr 310px;
-    }
+    .panel-cards.is-active { grid-template-columns: 270px 1fr 316px; }
 
     @media (max-width: 980px) {
       .panel.is-active,
-      .panel-cards.is-active {
-        grid-template-columns: 1fr;
-      }
+      .panel-cards.is-active { grid-template-columns: 1fr; }
     }
 
     .box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 6px 20px rgba(54, 38, 22, 0.06);
     }
 
     .box-head {
@@ -193,9 +196,10 @@
 
     .box-title {
       margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--amber);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--sage-deep);
     }
 
     .item-list {
@@ -210,71 +214,71 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(245, 239, 230, 0.08);
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--elevated);
       cursor: pointer;
       text-align: left;
-      color: var(--text);
-      transition: border-color 0.16s ease, background 0.16s ease;
+      color: var(--ink);
+      transition: all 0.16s ease;
     }
 
-    .list-row:hover { border-color: var(--border-strong); }
+    .list-row:hover { border-color: var(--sage); }
     .list-row.is-selected {
-      border-color: var(--amber);
-      background: rgba(232, 168, 73, 0.12);
+      border-color: var(--sage-deep);
+      background: rgba(63, 93, 74, 0.12);
     }
 
     .list-thumb {
       width: 40px;
       height: 40px;
-      border-radius: 8px;
+      border-radius: 6px;
       object-fit: cover;
-      object-position: 50% 10%;
+      object-position: 50% 6%;
       flex-shrink: 0;
-      background: #141210;
+      border: 1px solid #d4c6b0;
     }
 
     .list-info { min-width: 0; flex: 1; }
     .list-name {
+      font-family: var(--font-serif);
       font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .list-meta { font-size: 11.5px; color: var(--text-muted); }
+    .list-meta { font-size: 11.5px; color: var(--ink-muted); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 15px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--elevated);
-      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-serif);
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
       transition: all 0.16s ease;
     }
 
-    .btn:hover { border-color: var(--border-strong); }
     .btn-primary {
-      background: linear-gradient(135deg, #ebb055, #d97736);
-      color: #1c130b;
+      background: var(--ink);
+      color: #faf5ec;
       border-color: transparent;
     }
     .btn-danger {
-      background: rgba(201, 75, 59, 0.16);
-      color: #ff9c8e;
-      border-color: rgba(201, 75, 59, 0.42);
+      background: rgba(185, 56, 42, 0.1);
+      color: var(--vermilion);
+      border-color: rgba(185, 56, 42, 0.42);
     }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
 
     .form-grid {
       display: grid;
@@ -282,44 +286,30 @@
       gap: 12px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field.is-full { grid-column: 1 / -1; }
 
     .field label {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--ink-muted);
     }
 
-    input[type="text"],
-    select,
-    textarea {
+    input[type="text"], select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 239, 230, 0.14);
-      background: #141210;
-      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #d1c4af;
+      background: #fffdf8;
+      color: var(--ink);
       font-family: inherit;
       font-size: 14px;
     }
 
     textarea { resize: vertical; min-height: 76px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage); }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--amber);
-    }
-
-    .hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .hint { font-size: 11.5px; color: var(--ink-muted); }
 
     .action-bar {
       display: flex;
@@ -329,146 +319,158 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Live Mini 9:16 Card Preview */
+    /* Live Style B2 + A Bottom Mini 9:16 Card Preview */
     .preview-card {
       width: 100%;
-      max-width: 274px;
+      max-width: 280px;
       margin: 0 auto;
       aspect-ratio: 9 / 16;
-      border-radius: 20px;
-      padding: 13px;
-      background: linear-gradient(180deg, #251e17 0%, #15120f 100%);
-      border: 1.5px solid rgba(232, 168, 73, 0.5);
+      border-radius: 15px;
+      padding: 10px;
+      background: linear-gradient(180deg, #faf6ee 0%, #f1e9dc 100%);
+      border: 1.5px solid #c69a45;
+      box-shadow: 0 12px 28px rgba(54, 38, 22, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-inner {
+      flex: 1;
+      border: 1.8px solid var(--sage-deep);
+      border-radius: 9px;
+      padding: 8px 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
     }
 
     .preview-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
-      color: #c4b6a6;
+      padding-bottom: 5px;
+      border-bottom: 1.2px solid var(--sage-deep);
+      font-family: var(--font-serif);
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--sage-deep);
     }
 
     .preview-badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-      background: rgba(232, 168, 73, 0.22);
-      color: #ffe08a;
-      border: 1px solid rgba(232, 168, 73, 0.55);
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--vermilion);
+      color: #fff8f0;
+      font-size: 9.5px;
+    }
+
+    .preview-stamp-stage {
+      position: relative;
+      width: 90%;
+      margin: 6px auto 4px;
     }
 
     .preview-photo-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 0.92;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(232, 168, 73, 0.3);
-      background: #100e0c;
+      padding: 5px;
+      background: #fffdf8;
+      border: 2px dotted #bfb19c;
+      transform: rotate(-1.2deg);
     }
 
     .preview-photo-wrap img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 1 / 0.88;
       object-fit: cover;
-      object-position: 50% 6%;
+      object-position: 50% 4%;
       display: block;
     }
 
-    .preview-tag {
+    .preview-postmark {
       position: absolute;
-      left: 8px;
-      bottom: 8px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(16, 13, 10, 0.78);
-      border: 1px solid rgba(232, 168, 73, 0.4);
-      font-size: 10px;
-      color: #f5efe6;
+      right: -10px;
+      bottom: -10px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(185, 56, 42, 0.78);
+      background: rgba(250, 246, 238, 0.86);
+      color: var(--vermilion);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 1.2;
+      transform: rotate(-12deg);
+    }
+
+    .preview-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--amber);
+      text-align: center;
     }
 
     .preview-title {
-      margin: 0;
+      margin: 2px 0 4px;
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 16px;
+      font-weight: 900;
       text-align: center;
-      color: var(--text);
+      color: var(--ink);
     }
 
     .preview-quote {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 11.5px;
+      font-size: 10.5px;
       text-align: center;
-      color: #e4d8c8;
-      line-height: 1.55;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(14, 11, 9, 0.6);
-      border: 1px solid rgba(232, 168, 73, 0.16);
+      color: #3a2e25;
+      line-height: 1.5;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(63, 93, 74, 0.07);
     }
 
     .preview-stub {
-      border-top: 1px dashed rgba(232, 168, 73, 0.35);
-      padding-top: 8px;
+      border-top: 1.3px dashed rgba(63, 93, 74, 0.42);
+      padding-top: 6px;
       text-align: center;
+      font-size: 8.5px;
+      color: var(--ink-muted);
+    }
+
+    .preview-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--sage-deep);
+      color: #faf5ec;
       font-size: 9.5px;
-      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 3px;
     }
 
     .preview-stub strong {
       display: block;
-      color: var(--amber);
-      font-size: 11px;
-      margin-top: 2px;
+      color: var(--vermilion);
+      font-size: 10.5px;
     }
 
-    /* Photo mood filter previews */
-    .mood-warm-sleepy { filter: contrast(1.03) saturate(0.95) sepia(0.16); }
-    .mood-amber-bar { filter: contrast(1.06) saturate(1.08) sepia(0.22); }
-    .mood-copper-patrol { filter: contrast(1.08) saturate(1.05) sepia(0.14); }
-    .mood-herbal-fresh { filter: contrast(1.04) saturate(1.12); }
-    .mood-midnight-moon { filter: contrast(1.08) brightness(0.93) saturate(0.82) hue-rotate(-8deg); }
-    .mood-golden-boss { filter: contrast(1.08) saturate(1.16) sepia(0.18); }
-    .mood-spicy-crimson { filter: contrast(1.12) saturate(1.22) sepia(0.12) hue-rotate(-6deg); }
-    .mood-master-sepia { filter: contrast(1.08) sepia(0.38) brightness(0.96); }
-
-    /* Question option rows */
-    .opt-editor-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .opt-editor-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .opt-editor-row input[type="radio"] {
-      accent-color: var(--amber);
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .opt-editor-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-editor-row { display: flex; align-items: center; gap: 8px; }
+    .opt-editor-row input[type="radio"] { accent-color: var(--sage-deep); width: 18px; height: 18px; flex-shrink: 0; }
 
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
       transform: translate(-50%, 16px);
-      background: #2b221a;
-      border: 1px solid var(--amber);
-      color: var(--text);
+      background: var(--ink);
+      color: #faf5ec;
       padding: 12px 20px;
-      border-radius: 12px;
+      border-radius: 10px;
       font-size: 13.5px;
       font-weight: 700;
       opacity: 0;
@@ -477,23 +479,6 @@
       z-index: 90;
     }
     .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-
-    .demo-notice {
-      background: linear-gradient(135deg, rgba(201, 75, 59, 0.16), rgba(37, 32, 26, 0.96));
-      border: 1px solid rgba(226, 103, 85, 0.45);
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      color: #f6e7df;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .demo-notice strong {
-      color: #ffad9f;
-      font-size: 14px;
-    }
   </style>
 </head>
 <body>
@@ -560,11 +545,11 @@
             <input type="text" id="card-name" placeholder="例如：偷喝藥膳湯的酒酒" />
           </div>
           <div class="field">
-            <label for="card-tag">照片左下小標籤</label>
+            <label for="card-tag">特色副標</label>
             <input type="text" id="card-tag" placeholder="例如：冬季限定值班" />
           </div>
           <div class="field">
-            <label for="card-icon">代表小圖示（Emoji）</label>
+            <label for="card-icon">代表圖示（Emoji）</label>
             <input type="text" id="card-icon" placeholder="例如 🐾" />
           </div>
           <div class="field is-full">
@@ -575,7 +560,7 @@
             <label for="card-image">照片路徑（相對倉庫根目錄）</label>
             <input type="text" id="card-image" placeholder="images/placeholder-cat.jpg" />
             <span class="hint">上傳新圖到 <code>images/</code> 後填 <code>images/檔名.jpg</code>；或下方選本機照片先看套版效果：</span>
-            <input type="file" id="card-local-file" accept="image/*" style="margin-top:6px; font-size:12px; color:#a69787;" />
+            <input type="file" id="card-local-file" accept="image/*" style="margin-top:6px; font-size:12px; color:#766758;" />
           </div>
           <div class="field is-full">
             <label for="card-style">照片氛圍調色</label>
@@ -598,21 +583,33 @@
       </div>
 
       <div class="box">
-        <h2 class="box-title">9:16 即時卡面預覽</h2>
+        <h2 class="box-title">9:16 郵票郵戳即時預覽</h2>
         <div class="preview-card">
-          <div class="preview-top">
-            <span id="prev-code">川魚堂・NO.01</span>
-            <span class="preview-badge" id="prev-rarity">日常 N</span>
-          </div>
-          <div class="preview-photo-wrap">
-            <img id="prev-img" src="images/placeholder-cat.jpg" alt="預覽圖" />
-            <span class="preview-tag" id="prev-tag">#午夜打盹中</span>
-          </div>
-          <h3 class="preview-title" id="prev-name">呼呼大睡的酒酒</h3>
-          <p class="preview-quote" id="prev-quote">「你先吃，我再睡五分鐘。鍋滾了再叫我。」</p>
-          <div class="preview-stub">
-            川魚堂 藥膳火鍋｜17:00–01:00｜秀朗橋站 2 號出口
-            <strong>@riverfishsugar</strong>
+          <div class="preview-inner">
+            <div class="preview-top">
+              <span id="prev-code">川魚堂・NO.01</span>
+              <span class="preview-badge" id="prev-rarity">日常 N</span>
+            </div>
+            <div class="preview-stamp-stage">
+              <div class="preview-photo-wrap">
+                <img id="prev-img" src="images/placeholder-cat.jpg" alt="預覽圖" />
+              </div>
+              <div class="preview-postmark" aria-hidden="true">
+                <span>川魚堂</span>
+                <span id="prev-pm-date">12/25</span>
+                <span id="prev-pm-time">01:12</span>
+              </div>
+            </div>
+            <div>
+              <div class="preview-tag" id="prev-tag">— 午夜打盹中 —</div>
+              <h3 class="preview-title" id="prev-name">呼呼大睡的酒酒</h3>
+              <p class="preview-quote" id="prev-quote">「你先吃，我再睡五分鐘。鍋滾了再叫我。」</p>
+            </div>
+            <div class="preview-stub">
+              <span class="preview-pill">答對 3/3 題｜第 1 次深夜報到</span>
+              <div>川魚堂 藥膳火鍋｜17:00–01:00｜秀朗橋站 2 號出口</div>
+              <strong>@riverfishsugar</strong>
+            </div>
           </div>
         </div>
       </div>
@@ -677,6 +674,13 @@
       let localPreviewOverrides = {};
       let toastTimer = null;
 
+      function updateLivePreviewClock() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        document.getElementById('prev-pm-date').textContent = `${pad(now.getMonth() + 1)}/${pad(now.getDate())}`;
+        document.getElementById('prev-pm-time').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
       function toast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
@@ -706,7 +710,6 @@
         toast(`已下載 ${filename}`);
       }
 
-      // Tabs
       const tabCards = document.getElementById('tab-cards');
       const tabQ = document.getElementById('tab-questions');
       const panelCards = document.getElementById('panel-cards');
@@ -726,7 +729,6 @@
         panelCards.classList.remove('is-active');
       });
 
-      // Cards rendering & editing
       function renderCardsList() {
         document.getElementById('cards-count-title').textContent = `目前圖鑑（${cards.length} 張）`;
         const list = document.getElementById('cards-list');
@@ -737,7 +739,7 @@
           btn.className = 'list-row' + (idx === selectedCardIdx ? ' is-selected' : '');
           const imgSrc = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
           btn.innerHTML = `
-            <img class="list-thumb mood-${c.photoStyle || 'warm-sleepy'}" src="${imgSrc}" alt="" />
+            <img class="list-thumb" src="${imgSrc}" alt="" />
             <div class="list-info">
               <div class="list-name">${c.name || '未命名卡片'}</div>
               <div class="list-meta">${c.code || ''} · ${c.rarity} · ${c.tag || ''}</div>
@@ -772,12 +774,11 @@
         if (!c) return;
         document.getElementById('prev-code').textContent = `川魚堂・${c.code || 'NO.00'}`;
         document.getElementById('prev-rarity').textContent = RARITY_LABELS[c.rarity] || c.rarity;
-        document.getElementById('prev-tag').textContent = `#${c.tag || '值班中'}`;
+        document.getElementById('prev-tag').textContent = `— ${c.tag || '值班中'} —`;
         document.getElementById('prev-name').textContent = c.name || '未命名角色';
         document.getElementById('prev-quote').textContent = `「${c.quote || ''}」`;
-        const img = document.getElementById('prev-img');
-        img.src = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
-        img.className = `mood-${c.photoStyle || 'warm-sleepy'}`;
+        document.getElementById('prev-img').src = localPreviewOverrides[c.id] || c.image || 'images/placeholder-cat.jpg';
+        updateLivePreviewClock();
       }
 
       ['card-code', 'card-rarity', 'card-name', 'card-tag', 'card-icon', 'card-quote', 'card-image', 'card-style'].forEach((id) => {
@@ -806,7 +807,7 @@
         c.image = `images/${file.name}`;
         updateCardPreview();
         renderCardsList();
-        toast(`已套用預覽！記得把 ${file.name} 上傳到 GitHub 的 images/ 資料夾`);
+        toast(`已套用預覽！記得把 ${file.name} 上傳到倉庫的 images/ 資料夾`);
       });
 
       document.getElementById('btn-add-card').addEventListener('click', () => {
@@ -844,7 +845,6 @@
       document.getElementById('btn-copy-cards').addEventListener('click', () => copyJson(cards, 'cards.json'));
       document.getElementById('btn-download-cards').addEventListener('click', () => downloadJson(cards, 'cards.json'));
 
-      // Questions rendering & editing
       function renderQuestionsList() {
         document.getElementById('questions-count-title').textContent = `目前題庫（${questions.length} 題）`;
         const list = document.getElementById('questions-list');
@@ -881,12 +881,8 @@
             <input type="text" value="${opt.replace(/"/g, '&quot;')}" placeholder="選項 ${idx + 1}" />
             <button type="button" class="btn btn-sm btn-danger" ${q.options.length <= 2 ? 'disabled' : ''}>✕</button>
           `;
-          row.querySelector('input[type="radio"]').addEventListener('change', () => {
-            q.answer = idx;
-          });
-          row.querySelector('input[type="text"]').addEventListener('input', (e) => {
-            q.options[idx] = e.target.value;
-          });
+          row.querySelector('input[type="radio"]').addEventListener('change', () => { q.answer = idx; });
+          row.querySelector('input[type="text"]').addEventListener('input', (e) => { q.options[idx] = e.target.value; });
           row.querySelector('button').addEventListener('click', () => {
             if (q.options.length <= 2) return;
             q.options.splice(idx, 1);
@@ -920,10 +916,7 @@
 
       document.getElementById('btn-add-opt').addEventListener('click', () => {
         const q = questions[selectedQIdx];
-        if (!q || q.options.length >= 4) {
-          toast('每題最多 4 個選項喔！');
-          return;
-        }
+        if (!q || q.options.length >= 4) { toast('每題最多 4 個選項喔！'); return; }
         q.options.push(`新選項 ${q.options.length + 1}`);
         renderOptionsEditor();
         renderQuestionsList();
@@ -946,10 +939,7 @@
       });
 
       document.getElementById('btn-delete-q').addEventListener('click', () => {
-        if (questions.length <= 3) {
-          toast('題庫至少需要保留 3 題才能出題喔！');
-          return;
-        }
+        if (questions.length <= 3) { toast('題庫至少需要保留 3 題才能出題喔！'); return; }
         questions.splice(selectedQIdx, 1);
         selectedQIdx = Math.max(0, selectedQIdx - 1);
         renderQuestionsList();
@@ -961,6 +951,7 @@
       document.getElementById('btn-download-q').addEventListener('click', () => downloadJson(questions, 'questions.json'));
 
       async function init() {
+        updateLivePreviewClock();
         try {
           const [cRes, qRes] = await Promise.all([
             fetch('./data/cards.json?t=' + Date.now()),
